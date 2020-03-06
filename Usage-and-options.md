@@ -1,4 +1,5 @@
-Retool is a command line tool. You use it with the following syntax:
+Retool is a command line tool. If you have Python (preferred) you use it with
+the following syntax:
 
 `python retool.py -i <input dat/folder> <options>`
 
