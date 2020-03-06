@@ -7,10 +7,7 @@ Or for the binary version:
 
 `retool  -i <input dat/folder> <options>`
 
-**Note:** Some systems have the Python 3.x binary installed separately as
-`python3`. You might need to run this instead of `python`.
-
-### Options
+## Options
 * `-o` Set an output folder
 * `-a` Remove applications
 * `-c` Remove compilations that don't have unique titles
@@ -21,11 +18,11 @@ Or for the binary version:
 * `-s` Promote supersets: make things like Game of the Year editions parents
   of regular editions
 
-#### More options information
+### More options information
 There are nuances to each of the options you should be aware of before using
 them.
 
-##### Demos
+#### Demos
 Not only does the `-d` option remove any title with a category of _Demos_ or
 _Coverdiscs_, it will remove titles that contain the following:
 
@@ -39,7 +36,7 @@ This is because Redump sometimes misses adding demos to the
 _Demos_ category, or adds them to another category that takes priority like
 _Bonus Discs_.
 
-##### Compilations
+#### Compilations
 Compilations are discs that include multiple titles that aren't part of the
 same game series. For example, the title _Project-X & Ultimate Body Blows_.
 Importantly, setting `-c` doesn't treat the following as compilations, and
@@ -59,7 +56,7 @@ so doesn't remove them:
 Compilations are only removed if they contain no games that are unique in the
 current Redump set.
 
-##### Supersets
+#### Supersets
 Supersets include Game of the Year Editions, Special Editions, expansions and
 refinements of the original title (for example, _Ninja Gaiden Black_ compared
 to _Ninja Gaiden_), 32X versions of Sega CD games, and collections of titles
@@ -77,7 +74,7 @@ Because many supersets have more discs than the original title, setting
 up a proper parent/clone relationship often involves assigning the original
 title as a clone of disc one of the superset.
 
-###### Superset exclusions
+##### Superset exclusions
 
 * Fighting games that have received rebalancing are excluded from supersets.
   There's such strong preferences for different versions, it's worth keeping

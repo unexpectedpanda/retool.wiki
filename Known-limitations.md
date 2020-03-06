@@ -1,7 +1,7 @@
 Be aware of the following limitations when using Retool. These might or
 might not be addressed in the future.
 
-### Titles marked with (Rerelease) tags are always clones
+## Titles marked with (Rerelease) tags are always clones
 
 At this stage it's unclear which of these are the newest version:
 
@@ -17,7 +17,7 @@ ISO size.
 
 As such, rereleases are generally marked as clones.
 
-### Disc ring codes
+## Disc ring codes
 
 It's unclear whether disc ring codes represent a different version of a game,
 or just a different pressing. For the sake of order, I've assigned ring codes
