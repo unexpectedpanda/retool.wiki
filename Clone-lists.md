@@ -1,5 +1,3 @@
-# Clone lists
-
 As the program progresses regions, clone lists are referenced. These define
 manually set parent/clone relationships. The rest of this article deals with
 editing these files, which you only need to care about if you're going to add
