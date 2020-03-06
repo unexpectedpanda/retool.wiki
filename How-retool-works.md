@@ -1,4 +1,3 @@
-# How Retool works
 There are multiple stages for determining which title is a parent, and which is
 a clone.
 
