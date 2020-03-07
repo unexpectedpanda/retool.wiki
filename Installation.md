@@ -15,6 +15,7 @@ Terminal, Command Prompt, or whatever the CLI is on your system, and type:
 pip install bs4
 pip install lxml
 ```
+
 ## Troubleshooting Python
 Some systems have the Python 3.x binary installed separately as `python3`.
 You might need to run this instead of `python`.
