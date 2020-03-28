@@ -330,6 +330,9 @@ superset &mdash; so if a collector's edition has more content than a game of
 the year edition, then the game of the year edition becomes a clone of the
 collector's edition.
 
+Make sure to read more about [traps](Usage-and-options#traps) and
+[exclusions](Usage-and-options#exclusions) when adding supersets.
+
 #### Formatting supersets
 
 When adding supersets, you must use the short name of titles. The parent is

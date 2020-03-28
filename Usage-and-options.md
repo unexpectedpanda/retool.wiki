@@ -86,7 +86,7 @@ the Retool region ordering, due to a
 [limitation](Known-limitations#Supersets_and_custom_region_orders) in how
 dat files and dat managers work.**
 
-Supersets include Game of the Year Editions, Special Editions, expansions and
+Supersets include game of the year editions, special editions, expansions and
 refinements of the original title (for example, _Ninja Gaiden Black_ compared
 to _Ninja Gaiden_), 32X versions of Sega CD games, and collections.
 
@@ -100,11 +100,17 @@ Because many supersets have more discs than the original title, setting
 up a proper parent/clone relationship often involves assigning the original
 title as a clone of disc one of the superset.
 
-Note that at a certain point in history, Game of the Year editions were just
-patched up versions of the original with no extras. Additionally, there are
-plenty of "special" or "collectors" editions of games where the game itself
-is identical to the regular release. In these cases, they've been set as the
-default parent, without the need for the `-s` option.
+##### Traps
+Not everything marked as an "edition" is a superset.
+
+At a certain point in history, game of the year editions were just patched up
+versions of the original title with no extras. Additionally, there are plenty
+of "special" or "collector" editions of games where the game itself is
+identical to the regular release. In these cases, the "editions" have been set
+as the default parent, without the need for the `-s` option.
+
+Also at a certain point in time, there were "special" or "limited" editions
+that were actually the demo version of the game.
 
 ##### Superset exclusions
 
