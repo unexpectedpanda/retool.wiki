@@ -128,35 +128,12 @@ is considered larger than _v0.99_, even though mathematically that's not true.
 Fortunately, there's not much evidence of that style of versioning being used
 across Redump dats.
 
-## By media
-
-
 ## Clone lists
-As the program progresses regions, clone lists are referenced. These define
-manually set parent/clone relationships. [Learn more about the clone
-lists](clone-lists).
+As Retool progresses through regions, clone lists are referenced. These
+JSON files manually define parent/clone relationships, and are stored in the
+`clonelists` subfolder, organized by system name. Retool looks at the contents
+of the input dat's `<name>` tag, then looks for a match in the `clonelists`
+folder to know what file to reference. If a file isn't found, then only
+Retool's automatic parent/clone detection is used.
 
-### _renames.py
-The [`_renames.py`](#Working-with-_renames.py) file is always referenced to
-check if a parent title has different names in other regions. For example,
-apart from the name, _Dance Dance Revolution Ultramix 3 (USA)_ and
-_Dancing Stage Unleashed 3 (Europe)_ are the same title, and so the latter is
-marked as a clone of the former.
-
-The `_renames.py` file is used to fulfil other parent criteria selection, too:
-
-* If a title was released on multiple operating systems, the version on the
-  newer OS is selected as the parent. For example,
-  _7th Guest, The (USA) (Disc 1)_ is a DOS title, so
-  _7th Guest, The (USA) (Disc 1) (Windows 95)_ is selected as the parent.
-* If a title was rereleased on multiple media formats (for example, CD and
-  DVD), then the larger media format is usually selected as the parent, taking
-  the available languages into account.
-
-### _compilations.py
-If `-c` is set, then `_compilations.py` is referenced for compilation
-titles to remove.
-
-### _supersets.py
-If `-s` is set, then `_supersets.py` is referenced so original titles can be
-matched with their superset titles.
+[Learn more about clone lists](clone-lists)

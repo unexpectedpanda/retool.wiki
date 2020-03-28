@@ -13,17 +13,17 @@ could do translations and find out the equivalent English titles. At some point
 I discovered [FilterQuest](https://github.com/UnluckyForSome/FilterQuest), a
 similar tool, and added some missing titles from there.
 
-#### Does this create perfect 1G1R Redump dat?
+#### Does this create perfect 1G1R Redump dats?
 Unlikely. There are bound to be false positives as a result of bad assumptions,
 and titles I've missed. There will also be scenarios where the USA title has
 been selected, but the version from another region is superior.
 
-But look, it'll get you a lot closer than the default Redump set.
+But it will get you a lot closer than the default Redump set.
 
 #### Shouldn't you preference less regions in multi-region titles, or less languages in multi-language titles?
 I'm following a philosophy that the superset should be the primary title.
 Anything with less content is by definition secondary. This is also why I
-added the [superset](#Supersets) option.
+added the superset option.
 
 #### What do the warnings about clones and parents not not being found mean?
 There are two reasons these warnings could appear. The first is that you've
@@ -35,9 +35,9 @@ one that the clone lists were compiled from. A 1G1R dat file will still be
 generated, it just means Redump renamed or removed something, and so a
 parent/clone relationship was lost.
 
-The older the `_*.py` files get, the less accurate the 1G1R dat becomes
-when generated from the most recent Redump dats. You should be able to fix most
-issues by updating the `_*.py` files.
+The older the clone lists get, the less accurate the 1G1R dat becomes when
+generated from the most recent Redump dats. You should be able to fix most
+issues by updating the clone lists.
 
 In the ideal world, Redump would take this work as a basis for their own
 parent/clone project and work the removal options into a Dat-O-Matic-style

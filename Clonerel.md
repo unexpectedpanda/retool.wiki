@@ -1,8 +1,9 @@
-A small tool that exports an Excel file to help you more easily visualize
-parent/clone relationships. Useful to track down titles that haven't been
-assigned parents yet.
+A tool that helps you more easily visualize parent/clone relationships in dat
+files, by generating an Excel file. Useful to track down titles that haven't
+been assigned parents yet.
 
 ## Installation
+
 Clonerel uses openpyxl to generate an Excel file. Install it with `pip`.
 
 ```
@@ -18,6 +19,7 @@ pip install lxml
 ```
 
 ## Usage
+
 ```
 python clonerel.py <input dat>
 ```

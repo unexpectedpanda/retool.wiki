@@ -1,25 +1,30 @@
-The preferred method of using Retool is through Python. If you don't know
-Python or don't want to deal with code, download the appropriate ZIP file in
-the [dist](https://github.com/unexpectedpanda/retool/tree/master/dist) folder
-for Windows or MacOS. Extract and run the executable files directly, no
-installation is required. Only 64-bit executables are supported.
+There are two ways you can install and run Retool.
 
-Otherwise, Retool requires a minimum of
-[Python 3.5](https://www.python.org/), and needs two additional modules. First,
-clone this repo to get the latest version of Retool. Then, to install the
-modules, assuming you already have Python installed, open Terminal, Command
-Prompt, or whatever the CLI is on your system, and type:
+## Binaries
+If Git and Python aren't your thing, you can download ZIP files containing
+Windows and macOS binaries from the
+[dist](https://github.com/unexpectedpanda/retool/tree/master/dist) folder. Make
+sure to grab the clonelists ZIP file as well, and extract them both into the
+same folder to install.
+
+## Python
+For more code-savvy users, you can clone Retool from this repo and run it with
+[Python](https://www.python.org/), which will give you better performance.
+Retool requires a minimum of Python 3.5, and needs two additional modules.
+
+To install the modules, assuming you already have Python installed, open
+Terminal, Command Prompt, or whatever the CLI is on your system, and type:
 
 ```
 pip install bs4
 pip install lxml
 ```
 
-## Troubleshooting Python
+### Troubleshooting Python
 Some systems have the Python 3.x binary installed separately as `python3`.
 You might need to run this instead of `python`.
 
-## Troubleshooting pip
+### Troubleshooting pip
 * Some systems have multiple versions of Python installed. You might need to
 run `pip3` instead of `pip`.
 * Python will complain that the `bs4` module doesn't exist if `pip`
