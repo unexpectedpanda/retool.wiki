@@ -2,6 +2,7 @@ There are multiple stages for determining which title is a parent, and which is
 a clone.
 
 ## By region
+
 First, the input dat is split into regions. Each region is then processed in a
 specific order. The order of the first 20 regions is intentional, and weighted
 towards the English-speaking world. Because of their dominance in the gaming
@@ -82,6 +83,7 @@ more regions. For example, out of _Grim Fandango (USA)_ and
 _Grim Fandango (USA, Europe)_, the latter is chosen as the parent.
 
 ## By language
+
 Titles with the same name from the same region, but with different language
 sets are also filtered to find the true parent. Usually, this is a phenomenon
 limited to Europe, for example _Asterix (Europe) (En,Fr,De,Nl)_ and
@@ -118,6 +120,7 @@ The rules to choose a parent are complex:
   1. Russian
 
 ## By version and revision
+
 After a parent title has been selected, and potential language dupes made
 clones, there might still be various versions and revisions of that title
 within the parent's region. For example, _v1.0_ versus _v2.5_, or _Rev A_
@@ -129,6 +132,7 @@ Fortunately, there's not much evidence of that style of versioning being used
 across Redump dats.
 
 ## Clone lists
+
 As Retool progresses through regions, clone lists are referenced. These
 JSON files manually define parent/clone relationships, and are stored in the
 `clonelists` subfolder, organized by system name. Retool looks at the contents

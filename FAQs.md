@@ -1,4 +1,5 @@
 #### How did you figure out what the clones were?
+
 I went through each dat's titles to find obvious clones. I then used
 [Wikipedia](https://www.wikipedia.org),
 [Moby Games](https://www.mobygames.com),
@@ -14,6 +15,7 @@ I discovered [FilterQuest](https://github.com/UnluckyForSome/FilterQuest), a
 similar tool, and added some missing titles from there.
 
 #### Does this create perfect 1G1R Redump dats?
+
 Unlikely. There are bound to be false positives as a result of bad assumptions,
 and titles I've missed. There will also be scenarios where the USA title has
 been selected, but the version from another region is superior.
@@ -21,11 +23,17 @@ been selected, but the version from another region is superior.
 But it will get you a lot closer than the default Redump set.
 
 #### Shouldn't you preference less regions in multi-region titles, or less languages in multi-language titles?
+
 I'm following a philosophy that the superset should be the primary title.
 Anything with less content is by definition secondary. This is also why I
 added the superset option.
 
+#### How do you preference remasters?
+
+There are many greys here in how you define a remaster, but generally they are considered their own game.
+
 #### What do the warnings about clones and parents not not being found mean?
+
 There are two reasons these warnings could appear. The first is that you've
 used one of the options, like `-d` to remove demos, and as a result that
 title is no longer found in the dat.

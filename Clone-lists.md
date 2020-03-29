@@ -9,6 +9,7 @@ If you don't intend to add to clone lists yourself, you can ignore this
 documentation.
 
 ## JSON files
+
 Each clone list JSON file can contain up to six different top-level keys,
 depending on what clone types exist for the input dat file. Not every JSON
 file has or needs every key. The keys are as follows:
@@ -24,6 +25,7 @@ If you're going to edit these files, you'll need to understand JSON, arrays,
 objects, full names, short names, and how Retool interprets the clone lists.
 
 ## Full names and short names
+
 A full name is a title as used by Redump. For example,
 `Densha de Go! (Japan) (PlayStation the Best)`.
 

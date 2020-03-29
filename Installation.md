@@ -1,6 +1,7 @@
 There are two ways you can install and run Retool.
 
 ## Binaries
+
 If Git and Python aren't your thing, you can download ZIP files containing
 Windows and macOS binaries from the
 [dist](https://github.com/unexpectedpanda/retool/tree/master/dist) folder. Make
@@ -8,6 +9,7 @@ sure to grab the clonelists ZIP file as well, and extract them both into the
 same folder to install.
 
 ## Python
+
 For more code-savvy users, you can clone Retool from this repo and run it with
 [Python](https://www.python.org/), which will give you better performance.
 Retool requires a minimum of Python 3.5, and needs two additional modules.
@@ -21,10 +23,12 @@ pip install lxml
 ```
 
 ### Troubleshooting Python
+
 Some systems have the Python 3.x binary installed separately as `python3`.
 You might need to run this instead of `python`.
 
 ### Troubleshooting pip
+
 * Some systems have multiple versions of Python installed. You might need to
 run `pip3` instead of `pip`.
 * Python will complain that the `bs4` module doesn't exist if `pip`
