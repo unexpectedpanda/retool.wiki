@@ -83,7 +83,7 @@ The following are not considered compilations:
 
 **At this point in time, the supersets option only makes sense if you follow
 the Retool region ordering, due to a
-[limitation](Known-limitations#Supersets_and_custom_region_orders) in how
+[limitation](Known-limitations#supersets-and-custom-region-orders) in how
 dat files and dat managers work.**
 
 Supersets include game of the year editions, special editions, expansions and
