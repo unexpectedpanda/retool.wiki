@@ -1,6 +1,6 @@
-A tool that helps you more easily visualize parent/clone relationships in dat
-files, by generating an Excel file. Useful to track down titles that haven't
-been assigned parents yet.
+Clonerel is a tool that helps you more easily visualize parent/clone
+relationships in dat files, by generating an Excel file. Useful to track down
+titles that haven't been assigned parents yet.
 
 ## Installation
 
