@@ -28,9 +28,10 @@ I'm following a philosophy that the superset should be the primary title.
 Anything with less content is by definition secondary. This is also why I
 added the superset option.
 
-#### How do you preference remasters?
+#### How do you preference remasters/remakes?
 
-There are many greys here in how you define a remaster, but generally they are considered their own game.
+There are many greys in how you define a remaster, but generally both they and
+remakes are considered their own games.
 
 #### What do the warnings about clones and parents not not being found mean?
 
