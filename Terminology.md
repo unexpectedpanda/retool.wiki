@@ -2,7 +2,7 @@ To understand how Retool works, first you need to understand some terminology.
 
 ### 1G1R
 
-"One game, one rom". The "rom" bit aside, 1G1R is an ideal that states that
+"One game, one rom." The "rom" bit aside, 1G1R is an ideal that states that
 for the many, many different versions of a single title that are available
 around the world, you should only really possess one. It then becomes a
 question of which one...
@@ -21,9 +21,9 @@ from the clone.
 
 While people have used parent/clone relationships to try to achieve 1G1R status
 for collections outside of MAME, realistically the system
-[breaks down](usage-and-options) when you're talking about trying
-to differentiate large, single-file disc images instead of a few individual
-files that are modified from a parent.
+[breaks down](/unexpectedpanda/retool/wiki/Usage-and-options#export-in-legacy-parentclone-dat-form)
+when you're talking about trying to differentiate large, single-file disc images
+instead of a few individual files that are modified from a parent.
 
 In the case of Retool, when we refer to parent, we're using the term to mean the
 canonical, 1G1R version of the title you want, whereas all other versions are

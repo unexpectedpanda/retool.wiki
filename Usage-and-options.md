@@ -64,8 +64,6 @@ matter here, just the content. Comment out languages you don't want to include
 by adding a `#` to the beginning of the line. You can't process a dat file only
 by languages -- you must also set a region order.
 
-[Read more about `user-config.yaml`](How-Retool-chooses-a-parent)
-
 #### Export in legacy parent/clone dat form
 
 When you set the `-x` option, Retool exports a dat with parent/clone
