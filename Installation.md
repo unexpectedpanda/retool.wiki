@@ -5,7 +5,7 @@ There are two ways you can install and run Retool.
 If Git and Python aren't your thing, you can download ZIP files containing
 Windows and macOS binaries from the
 [dist](https://github.com/unexpectedpanda/retool/tree/master/dist) folder. Make
-sure to grab the clonelists + config ZIP file as well, and extract them both
+sure to grab the clonelists + metadata ZIP file as well, and extract them both
 into the same folder to install.
 
 ### Python
