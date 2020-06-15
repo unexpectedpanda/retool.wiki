@@ -4,8 +4,9 @@ a clone.
 First, the input dat is split into regions. Each region is then processed in a
 user-specified order, as defined by `user-config.yaml`.
 
-Titles within the same region of the same [short name]() are compared under the
-following conditions, in the following order:
+Titles within the same region of the same
+[short name](/unexpectedpanda/retool/wiki/Terminology#short-names) are compared
+under the following conditions, in the following order:
 
 1. Which has the highest version, if applicable.
 1. Which has the highest revision, if applicable.
@@ -28,4 +29,5 @@ The short names of titles are then compared across regions, with the region
 priority from `user-config.yaml` being used to determine which title from which
 region should become or remain the parent.
 
-After this, [clone lists]() are referenced to assign clones manually.
+After this, [clone lists](/unexpectedpanda/retool/wiki/Clone-lists) are
+referenced to assign clones manually.
