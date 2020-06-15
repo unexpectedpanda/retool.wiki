@@ -24,12 +24,14 @@ Redump set. If you find a problem, you could always
 
 #### How do you preference remasters/remakes?
 
-While there are many greys here, they're generally considered their own games.
+While there are many greys here, remasters and remakes are generally
+considered their own games.
 
 #### What do the warnings about clones, overrides, or compilations not being found mean?
 
 Ah, you've turned on verbose mode with `-v`. These warnings tell you that
-titles listed in the relevant clone list can't be found in the input dat.
+titles listed in the relevant clone list can't be found in the input dat
+file.
 
 There are three reasons these warnings could appear. The first is that you've
 used one of the options that excludes certain title types. As a result
