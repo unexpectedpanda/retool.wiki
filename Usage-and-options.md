@@ -12,17 +12,18 @@ retool  -i <input dat/folder> <options>
 ```
 
 A new file is automatically generated, the original file isn't altered.
+
 Edit the `user-config.yaml` file to set region order and filter languages.
 Remove languages or regions by adding a `#` to the beginning of the relevant
-line.
+line to comment it out.
 
 ## Options
 
-* `-o` \<output folder\> Set an output folder
+* `-o <output folder>` Set an output folder
 * `-x` Export dat in legacy parent/clone format
-  (for use with Clonerel, not dat managers)
+  (for use with Clonerel, [not dat managers]())
 * `-v` Verbose mode: report clone list errors
-* `-l` Filter languages using a list (see user-config.yaml)
+* `-l` Filter languages using a list (see `user-config.yaml`)
 * `-g` Enable most filters (-a -b -c -d -e -m -p -s)
 * `-s` Enable supersets: special editions, game of the year
   editions, and collections replace standard editions
