@@ -17,6 +17,20 @@ Edit the `user-config.yaml` file to set region order and filter languages.
 Remove languages or regions by adding a `#` to the beginning of the relevant
 line to comment it out.
 
+## The user-config.yaml file
+
+The `user-config.yaml` file determines the region order that Retool processes
+dat files in, from most to least important. In the `region order` section of
+the file, you can change the order, or comment out regions by adding a `#` to
+the beginning of the line they're on so they're not included.
+
+The file also contains a `language filter` section. When you set the `-l`
+option in Retool, this section is referenced and Retool will only include
+titles that contain the languages listed there. The order doesn't matter here,
+just the content. Comment out languages you don't want to include by adding a
+`#` to the beginning of the line. You can't process a dat file only by
+languages -- you must also set a region order.
+
 ## Options
 
 * `-o <output folder>` Set an output folder

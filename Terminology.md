@@ -1,19 +1,5 @@
 To understand how Retool works, first you need to understand some terminology.
 
-### user-config.yaml
-
-The `user-config.yaml` file determines the region order that Retool processes
-dat files in, from most to least important. In the `region order` section of
-the file, you can change the order, or comment out regions by adding a `#` to
-the beginning of the line they're on so they're not included.
-
-The file also contains a `language filter` section. When you set the `-l`
-option in Retool, this section is referenced and Retool will only include
-titles that contain the languages listed there. The order doesn't matter here,
-just the content. Comment out languages you don't want to include by adding a
-`#` to the beginning of the line. You can't process a dat file only by
-languages -- you must also set a region order.
-
 ### 1G1R
 
 "One game, one rom". The "rom" bit aside, 1G1R is an ideal that states that
