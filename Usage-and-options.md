@@ -21,7 +21,7 @@ line to comment it out.
 
 * `-o <output folder>` Set an output folder
 * `-x` Export dat in legacy parent/clone format
-  (for use with Clonerel, [not dat managers]())
+  (for use with Clonerel, [not dat managers](/unexpectedpanda/retool/wiki/Usage-and-options#export-in-legacy-parentclone-dat-form))
 * `-v` Verbose mode: report clone list errors
 * `-l` Filter languages using a list (see `user-config.yaml`)
 * `-g` Enable most filters (-a -b -c -d -e -m -p -s)
@@ -50,7 +50,7 @@ matter here, just the content. Comment out languages you don't want to include
 by adding a `#` to the beginning of the line. You can't process a dat file only
 by languages -- you must also set a region order.
 
-[Read more about `user-config.yaml`](how-retool-works)
+[Read more about `user-config.yaml`](How-Retool-chooses-a-parent)
 
 #### Export in legacy parent/clone dat form
 
