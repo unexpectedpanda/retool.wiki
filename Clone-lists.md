@@ -15,8 +15,9 @@ automatic parent/clone detection is used.
 
 ## Editing and creating clone lists
 If you're going to edit or create clone lists, you'll need to understand
-JSON, arrays, objects, full names, [short names](), and how Retool interprets
-the clone lists.
+JSON, arrays, objects, full names,
+[short names](/unexpectedpanda/retool/wiki/Terminology#short-names), and how
+Retool interprets the clone lists.
 
 Each clone list JSON file can contain up to five different top-level keys,
 depending on the specific needs of the input dat file. Not every JSON
