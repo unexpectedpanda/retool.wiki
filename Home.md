@@ -8,7 +8,8 @@ You will need a dat manager to use the files Retool outputs, such as
 
 * [Installation](Installation)
 * [Usage and options](Usage-and-options)
-* [How Retool works](How-Retool-works)
+* [Terminology](Terminology)
+* [How Retool chooses a parent](How-Retool-chooses-a-parent)
 * [Clone lists](Clone-lists)
 * [FAQs](FAQs)
 * [Clonerel](Clonerel)
