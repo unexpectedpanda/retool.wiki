@@ -38,16 +38,19 @@ languages -- you must also set a region order.
   (for use with Clonerel, [not dat managers](/unexpectedpanda/retool/wiki/Usage-and-options#export-in-legacy-parentclone-dat-form))
 * `-v` Verbose mode: report clone list errors
 * `-l` Filter languages using a list (see `user-config.yaml`)
-* `-g` Enable most filters (-a -b -c -d -e -m -p -s)
+* `-g` Enable most filters (-a -b -c -d -e -f -m -p -r -s)
 * `-s` Enable supersets: special editions, game of the year
   editions, and collections replace standard editions
 * `-a` Exclude applications
-* `-b` Exclude coverdiscs
+* `-b` Exclude bad dumps
 * `-c` Exclude compilations with no unique titles
-* `-d` Exclude demos
+* `-d` Exclude demos and samples
 * `-e` Exclude educational titles
+* `-f` Exclude coverdiscs
 * `-m` Exclude multimedia titles
+* `-n` Exclude pirate titles
 * `-p` Exclude preproduction titles (alphas, betas, prototypes)
+* `-r` Exclude promotional titles
 * `-u` Exclude unlicensed titles
 
 ### More options information
@@ -69,8 +72,8 @@ by languages -- you must also set a region order.
 When you set the `-x` option, Retool exports a dat with parent/clone
 relationships intact. You shouldn't use this dat with dat managers. It's
 purely for use with Clonerel, and for analyzing how title relationships change
-as Redump updates its databases via diffing in an IDE. Basically, unless you're
-updating clone lists, leave this option alone.
+as Redump and No-Intro update their databases via diffing in an IDE. Basically,
+unless you're updating clone lists, leave this option alone.
 
 Why not use a parent/clone dat with a dat manager? Usually, parent/clone dats
 help dat managers like CLRMAMEPro to create 1G1R sets. After loading the dat
@@ -96,6 +99,11 @@ or languages in your dat manager.
 Moral of the story? Don't use `-x` dats in a dat manager. Just use the
 standard output.
 
+### Bad dumps
+
+When you set the `-b` option, any title containing the text `[b]` in the
+input dat is removed from the output dat.
+
 #### Demos
 
 When you set the `-d` option, any title with the category of _Demos_ in the
@@ -110,7 +118,8 @@ following text are also removed:
 
 This is because Redump sometimes misses adding demos to the
 _Demos_ category, or adds them to another category that takes priority like
-_Bonus Discs_.
+_Bonus Discs_. No-Intro also doesn't use categories in their dats, so
+it has to be implied from the title.
 
 #### Compilations
 
@@ -126,9 +135,9 @@ part, Retool adheres to the following guidelines:
 * If a compilation features a unique game that isn't already in the dat for the
   same country, the compilation is kept.
 * If a disc features full games, demos, and utilities, and all the full
-  games are already accounted for in Redump in the same country, it's
-  considered a compilation. If it only features one full game, it's considered
-  a clone. Content that isn't a full game is ignored.
+  games are already accounted for in the same country, it's considered a
+  compilation. If it only features one full game, it's considered a clone.
+  Content that isn't a full game is ignored.
 
 The following are not considered compilations:
 
@@ -142,6 +151,15 @@ The following are not considered compilations:
   demoted to a compilation, and the original, newer titles are kept instead.
 * Demos &mdash; Demo compilations aren't removed with `-c`, but will be
   removed if you set `-d`.
+
+#### Promotional titles
+
+When you set the `-r` option, titles that contain the following text in the
+input dat are removed from the output dat:
+
+* _(Promo)_
+* _EPK_
+* _Press Kit_
 
 #### Supersets
 

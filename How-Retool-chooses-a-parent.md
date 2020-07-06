@@ -8,6 +8,7 @@ Titles within the same region of the same
 [short name](/unexpectedpanda/retool/wiki/Terminology#short-names) are compared
 under the following conditions, in the following order:
 
+1. Which is from a modern retro system such as Virtual Console, or a mini console.
 1. Which has the highest version, if applicable.
 1. Which has the highest revision, if applicable.
 1. Which has the highest ring code, if applicable.

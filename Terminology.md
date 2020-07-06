@@ -56,9 +56,9 @@ A short name also normalizes disc names. That is, variants like _(Disc 1)_,
 _(Disc A)_, _(Disco Uno)_, and _(Side A)_ all become _(Disc 1)_ as far
 as Retool is concerned, and this is what is used throughout clone lists.
 This only affects the short name of a title -- the full name as defined
-by Redump still survives in the output dat file.
+by Redump or No-Intro still survives in the output dat file.
 
-Here's an example of how Redump full names translate to short names.
+Here's an example of how full names translate to short names.
 
 FULL NAME              | SHORT NAME
 -----------------------|----------------------------
