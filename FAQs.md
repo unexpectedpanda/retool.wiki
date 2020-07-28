@@ -8,13 +8,30 @@ on [Wikipedia](https://www.wikipedia.org),
 [YouTube](https://www.youtube.com), [Amazon.jp](https://www.amazon.co.jp),
 [PlayAsia](https://www.play-asia.com/),
 [Sega Retro](https://segaretro.org/), the [PSCX2 Wiki](https://wiki.pcsx2.net),
-[PlayStation DataCenter](https://psxdatacenter.com/), checked out the Parent/Clone
+[PlayStation DataCenter](https://psxdatacenter.com/),
+[The Cutting Room Floor](https://tcrf.net),
+[Atari Mania](http://www.atarimania.com), checked out the Parent/Clone
 dats for No-Intro, and did some good old web searching in order to turn up
 information. Occasionally I went through Redump's site for Japanese, Korean,
 Russian, and Chinese characters for the titles, so I could do translations and
 find out the equivalent titles. At some point I discovered
 [FilterQuest](https://github.com/UnluckyForSome/FilterQuest), a similar tool, and
 added some missing titles from there.
+
+#### What qualifies as a clone?
+
+* Titles that are identical aside from the title screen or languages available.
+* Titles with very minimal differences, such as the several reskinned games
+  released on Game Boy depending on what licence was available at the time in
+  the country.
+* Revisions, rereleases, and preproduction versions of titles.
+
+#### What doesn't qualify as a clone?
+A game might not qualify as a clone, for example, if it has unique levels or
+gameplay attributes that aren't a superset of another title.
+
+BIOSes are also not considered clones, as different revisions and regions might
+be required for different purposes.
 
 #### Does this create perfect 1G1R dats?
 

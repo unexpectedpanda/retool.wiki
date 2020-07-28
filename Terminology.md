@@ -28,7 +28,7 @@ instead of a few individual files that are modified from a parent.
 In the case of Retool, when we refer to parent, we're using the term to mean the
 canonical, 1G1R version of the title you want, whereas all other versions are
 considered clones -- and aren't included in the output dat unless you set `-x`
-as an option.s
+as an option.
 
 ### Clone lists
 
@@ -45,18 +45,21 @@ parent/clone detection is used.
 
 [Learn more about clone lists](clone-lists)
 
+### Normalized disc names
+
+Retool attempts to align all naming variants for discs to the one standard
+-- that is, variants like _(Disc 1)_, _(Disc A)_, _(Disco Uno)_, and
+_(Side A)_ all become _(Disc 1)_ as far as Retool is concerned, and this
+is what is used throughout clone lists. This only affects the short name
+and tag free name of a title -- the full name as defined by Redump still
+survives in the output dat file.
+
 ### Short names
 
-Retool uses the _short name_ of titles to automatically match like titles
+Retool uses the _short name_ of titles to automatically group like titles
 together. The short name is what it sounds like -- a stripped down version of
 a title's full name that removes things like region tags, language tags,
-versions, and more.
-
-A short name also normalizes disc names. That is, variants like _(Disc 1)_,
-_(Disc A)_, _(Disco Uno)_, and _(Side A)_ all become _(Disc 1)_ as far
-as Retool is concerned, and this is what is used throughout clone lists.
-This only affects the short name of a title -- the full name as defined
-by Redump or No-Intro still survives in the output dat file.
+versions, and normalizes the disc names.
 
 Here's an example of how full names translate to short names.
 
@@ -73,6 +76,13 @@ having to specifically name every region and language variant of a title.
 
 To see exactly which tags are stripped, check the `ignore_tags`,
 `promote_editions`, and `demote_editions` arrays in `internal-config.json`.
+
+### Tag free names
+
+The tag free name is the full name of a title, with disc names normalized,
+and tags stripped from it as defined in the  `ignore_tags`, `promote_editions`,
+and `demote_editions` arrays in `internal-config.json`. Unlike short names,
+tag free names still include regions and languages.
 
 ### Implied languages
 
@@ -91,7 +101,8 @@ region order:
 If the Canadian version of a title is better than the USA version, because
 Retool knows these are both predominantly English-speaking nations, it can
 choose to ignore the region priority and select the Canadian title instead.
-Note that this only applies to titles that are manually set in clone lists.
+Note that this only applies to titles that are manually set in clone lists
+with a priority of `0`.
 
 Implied languages are also used in situations where Retool has to choose
 between two titles of the same region, but with different language support.
