@@ -9,7 +9,7 @@ question of which one...
 
 ### Parent/clone
 
-Dat files can mark titles as being a "parent" or "clone" of one another --
+Dat files can mark titles as being a "parent" or "clone" of one another &mdash;
 effectively setting up a relationship between two or more titles.
 
 The concept comes from [MAME](https://www.mamedev.org), and enables one of the
@@ -27,7 +27,7 @@ instead of a few individual files that are modified from a parent.
 
 In the case of Retool, when we refer to parent, we're using the term to mean the
 canonical, 1G1R version of the title you want, whereas all other versions are
-considered clones -- and aren't included in the output dat unless you set `-x`
+considered clones &mdash; and aren't included in the output dat unless you set `-x`
 as an option.
 
 ### Clone lists
@@ -48,17 +48,17 @@ parent/clone detection is used.
 ### Normalized disc names
 
 Retool attempts to align all naming variants for discs to the one standard
--- that is, variants like _(Disc 1)_, _(Disc A)_, _(Disco Uno)_, and
+&mdash; that is, variants like _(Disc 1)_, _(Disc A)_, _(Disco Uno)_, and
 _(Side A)_ all become _(Disc 1)_ as far as Retool is concerned, and this
 is what is used throughout clone lists. This only affects the short name
-and tag free name of a title -- the full name as defined by Redump still
+and tag free name of a title &mdash; the full name as defined by Redump still
 survives in the output dat file.
 
 ### Short names
 
 Retool uses the _short name_ of titles to automatically group like titles
-together. The short name is what it sounds like -- a stripped down version of
-a title's full name that removes things like region tags, language tags,
+together. The short name is what it sounds like &mdash; a stripped down version
+of a title's full name that removes things like region tags, language tags,
 versions, and normalizes the disc names.
 
 Here's an example of how full names translate to short names.
