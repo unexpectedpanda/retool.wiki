@@ -22,7 +22,7 @@ file has or needs every key. The keys are as follows:
 * [description](#description)
 * [compilations](#compilations)
 * [overrides](#overrides)
-* [conditonal overrides](#conditional-overrides)
+* [conditional overrides](#conditional-overrides)
 * [renames](#renames)
 
 ### Description
