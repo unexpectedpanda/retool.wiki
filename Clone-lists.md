@@ -105,28 +105,28 @@ aren't any clashes when exporting in a
 
 ```
 "conditional_overrides": {
-		"Dragon Blaze (Europe)": {
-			"new_group": "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze",
-			"condition": {
-				"region": ["Japan"],
-				"higher_than": ["Europe"]
-			}
-		},
-		"Sol Divide (Europe)": {
-			"new_group": "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze",
-			"condition": {
-				"region": ["Japan"],
-				"higher_than": ["Europe"]
-			}
-		},
-		"Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze (Japan)": {
-			"new_group": "Dragon Blaze",
-			"condition": {
-				"region": ["Europe"],
-				"higher_than": ["Japan"]
-			}
-		}
-	}
+    "Dragon Blaze (Europe)": {
+        "new_group": "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze",
+        "condition": {
+            "region": ["Japan"],
+            "higher_than": ["Europe"]
+        }
+    },
+    "Sol Divide (Europe)": {
+        "new_group": "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze",
+        "condition": {
+            "region": ["Japan"],
+            "higher_than": ["Europe"]
+        }
+    },
+    "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze (Japan)": {
+        "new_group": "Dragon Blaze",
+        "condition": {
+            "region": ["Europe"],
+            "higher_than": ["Japan"]
+        }
+    }
+}
 ```
 
 ### Renames
