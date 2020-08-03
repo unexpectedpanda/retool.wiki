@@ -173,6 +173,7 @@ region priority , the coverdisc is set to priority 2.
 "Alone in the Dark - The New Nightmare (Disc 1)": [
     ["Alone in the Dark - The New Nightmare", 0],
     ["PC Games DVD 08-2005 (Disc 1) (Daten-Bereich)", 2]
+]
 ```
 
 #### Special priorities: supersets
