@@ -323,6 +323,6 @@ FULL NAMES             |
 Fahrenheit (Europe) (En,Fr,De,Es,It)|
 Indigo Prophecy (USA)|
 
-Because USA is set to first, English is also set to first in the implied
-language order. Because Fahrenheit explicitly supports English (En), it is
+Because USA is set to first in the region order, English is also set to first in
+the implied language order. As Fahrenheit explicitly supports English (En), it is
 selected as the 1G1R title.
