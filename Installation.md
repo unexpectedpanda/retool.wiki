@@ -5,7 +5,7 @@ and needs three additional modules.
 To install the modules, assuming you already have Python installed, open
 Terminal, Command Prompt, or whatever the CLI is on your system, and type:
 
-```
+```shell
 pip install bs4
 pip install lxml
 pip install strictyaml
