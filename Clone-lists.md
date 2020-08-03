@@ -327,4 +327,4 @@ Indigo Prophecy | Indigo Prophecy (USA) |
 
 Because USA is set to first in the region order, English is also set to first in
 the implied language order. As Fahrenheit explicitly supports English (En), it is
-selected as the 1G1R title.
+selected as the 1G1R title due to having a `0` priority.
