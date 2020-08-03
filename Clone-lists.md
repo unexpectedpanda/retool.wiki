@@ -273,19 +273,19 @@ situation, as would be laid out in the renames object:
 
 These short names capture a lot of titles from the dat in question:
 
-FULL NAMES              |
------------------------|
-XIII (Europe) (En,Fr,De,Es,It) (Disc 1)|
-XIII (Europe) (En,Fr,De,Es,It) (Disc 2)|
-XIII (Europe) (En,Fr,De,Es,It) (Disc 3)|
-XIII (Europe) (En,Fr,De,Es,It) (Disc 4)|
-XIII (Italy) (En,Fr,De,Es,It) (Lato A) (Covermount)|
-XIII (Europe) (Sold Out Software)|
-XIII (Poland) (Rerelease)|
-XIII (USA) (En,Fr,Es) (Disc 1)|
-XIII (USA) (En,Fr,Es) (Disc 2)|
-XIII (USA) (En,Fr,Es) (Disc 3)|
-XIII (USA) (En,Fr,Es) (Disc 4)|
+SHORT NAMES   | FULL NAMES              |
+--------------|-------------------------|
+XIII (Disc 1) | XIII (USA) (En,Fr,Es) (Disc 1)|
+XIII (Disc 1) | XIII (Europe) (En,Fr,De,Es,It) (Disc 1)|
+XIII (Disc 1) | XIII (Italy) (En,Fr,De,Es,It) (Lato A) (Covermount)|
+XIII (Disc 2) | XIII (USA) (En,Fr,Es) (Disc 2)|
+XIII (Disc 2) | XIII (Europe) (En,Fr,De,Es,It) (Disc 2)|
+XIII (Disc 3) | XIII (USA) (En,Fr,Es) (Disc 3)|
+XIII (Disc 3) | XIII (Europe) (En,Fr,De,Es,It) (Disc 3)|
+XIII (Disc 4) | XIII (USA) (En,Fr,Es) (Disc 4)|
+XIII (Disc 4) | XIII (Europe) (En,Fr,De,Es,It) (Disc 4)|
+XIII          | XIII (Europe) (Sold Out Software)|
+XIII          | XIII (Poland) (Rerelease)|
 
 In a region order that puts USA first, the USA discs wouldn't be selected by
 Retool as the 1G1R title. Instead, _XIII (Europe) (Sold Out Software)_ would
@@ -307,8 +307,10 @@ higher up.
 
 Take _Fahrenheit_, the European counterpart of the USA's _Indigo Prophecy_.
 It's generally considered to be superior because it isn't censored. But what if
-the user sets USA as first in their region priority? We can address this with a
-priority of `0`.
+the user sets USA as first in their region priority? Won't _Indigo Prophecy_ be
+selected instead of _Fahrenheit_, even though both titles are in English?
+
+We can address this with a priority of `0`.
 
 ```json
 "Indigo Prophecy": [
@@ -318,10 +320,10 @@ priority of `0`.
 
 The short names in the previous example equate to the following full names:
 
-FULL NAMES             |
------------------------|
-Fahrenheit (Europe) (En,Fr,De,Es,It)|
-Indigo Prophecy (USA)|
+SHORT NAMES | FULL NAMES            |
+------------|-----------------------|
+Fahrenheit  | Fahrenheit (Europe) (En,Fr,De,Es,It) |
+Indigo Prophecy | Indigo Prophecy (USA) |
 
 Because USA is set to first in the region order, English is also set to first in
 the implied language order. As Fahrenheit explicitly supports English (En), it is
