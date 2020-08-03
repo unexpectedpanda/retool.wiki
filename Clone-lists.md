@@ -42,7 +42,7 @@ Titles are listed as full names inside a single array.
 
 #### Example
 
-```javascript
+```json
 "compilations": [
     "King of Fighters 2000-2001, The (Europe)"
 ]
