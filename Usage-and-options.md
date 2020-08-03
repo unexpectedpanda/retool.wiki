@@ -1,13 +1,13 @@
 Retool is a command line tool. If you have Python, you use it with the
 following syntax:
 
-```
+```shell
 python retool.py -i <input dat/folder> <options>
 ```
 
 Alternatively, your system might be configured to run the py file directly:
 
-```
+```shell
 retool.py -i <input dat/folder> <options>
 ```
 

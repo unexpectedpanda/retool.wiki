@@ -42,7 +42,7 @@ Titles are listed as full names inside a single array.
 
 #### Example
 
-```
+```json
 "compilations": [
     "King of Fighters 2000-2001, The (Europe)"
 ]
@@ -60,7 +60,7 @@ _King's Field_ in the USA is known as _King's Field II_ in Japan.
 To get around this, we can assign _King's Field (Japan)_ a unique short name,
 to stop it being grouped automatically with _King's Field (USA)_.
 
-```
+```json
 "overrides": {
     "King's Field (Japan)" : ["King's Field (Japan)", false]
 }
@@ -76,9 +76,9 @@ title's tag free name. When set to `True`, it's matched against the full name.
 You can also force Retool to match a title with another title in the dat file
 by setting the new short name to the same as other title's short name:
 
-```
+```json
 "overrides": {
-    ""Silent Hill 2 (USA) (En,Ja,Fr,De,Es,It) (v2.01)": ["Silent Hill 2 - Director's Cut", true]
+    "Silent Hill 2 (USA) (En,Ja,Fr,De,Es,It) (v2.01)": ["Silent Hill 2 - Director's Cut", true]
 }
 ```
 
@@ -103,7 +103,7 @@ aren't any clashes when exporting in a
 [legacy parent/clone format](/unexpectedpanda/retool/wiki/Usage-and-options#export-in-legacy-parentclone-dat-form).
 
 
-```
+```json
 "conditional_overrides": {
     "Dragon Blaze (Europe)": {
         "new_group": "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze",
@@ -136,7 +136,7 @@ the different regional names and variations for titles are stored.
 
 Renames exclusively use short names, and are specified in the following format:
 
-```
+```json
 "renames": {
     "007 - From Russia with Love": [
         ["007 - Russia yori Ai o Komete", 1]
@@ -169,7 +169,7 @@ _PC Games DVD 08-2005 (Disc 1) (Daten-Bereich)_. To make sure we get the retail
 German version and not the coverdisc if the user selects Germany as a high
 region priority , the coverdisc is set to priority 2.
 
-```
+```json
 "Alone in the Dark - The New Nightmare (Disc 1)": [
     ["Alone in the Dark - The New Nightmare", 0],
     ["PC Games DVD 08-2005 (Disc 1) (Daten-Bereich)", 2]
@@ -180,7 +180,7 @@ There are two special priorities. A priority of `-1` is reserved exclusively
 for supersets. If a superset title has less discs than its original, it needs
 to be listed against all the original discs. For example:
 
-```
+```json
 "Blitzkrieg - Burning Horizon (Disc 1)": [
     ["Blitzkrieg Anthology", -1]
 ],
@@ -201,7 +201,7 @@ following example has the Sega CD version as the key, and the Mega CD version
 inside the value. That order must be observed wherever these titles are listed
 with a region priority of `-1`.
 
-```
+```json
 "Slam City with Scottie Pippen (Disc 1) (Fingers)": [
     ["Slam City with Scottie Pippen (Disc 1) (Fingers) (Sega CD 32X)", -1],
     ["Slam City with Scottie Pippen (Disc 1) (Fingers) (Mega-CD 32X)", -1]
@@ -255,7 +255,7 @@ implied language as the title that would otherwise be selected.
 This can be a bit mind-bending, so let's give an example of the first
 situation, as would be laid out in the renames object:
 
-```
+```json
 "XIII (Disc 1)": [
     ["XIII", 0]
 ],
@@ -309,7 +309,7 @@ It's generally considered to be superior because it isn't censored. But what if
 the user sets USA as first in their region priority? We can address this with a
 priority of `0`.
 
-```
+```json
 "Indigo Prophecy": [
     ["Fahrenheit", 0]
 ]
