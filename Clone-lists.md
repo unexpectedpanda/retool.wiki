@@ -18,14 +18,14 @@ You can update them from the GUI using the **File** menu, by running
 
 ## Editing and creating clone lists
 
-If you're going to edit or create clone lists, you'll need to understand
-JSON, arrays, objects, full names,
+If you're going to edit or create clone lists, you'll need to understand JSON,
+arrays, objects, full names,
 [short names](/unexpectedpanda/retool/wiki/Terminology#short-names), and how
 Retool interprets the clone lists.
 
 Each clone list JSON file can contain up to five different top-level keys,
-depending on the specific needs of the input dat file. Not every JSON
-file has or needs every key. The keys are as follows:
+depending on the specific needs of the input dat file. Not every JSON file has
+or needs every key. The keys are as follows:
 
 * [description](#description)
 * [compilations](#compilations)
@@ -35,10 +35,9 @@ file has or needs every key. The keys are as follows:
 
 ### Description
 
-The description key holds information related to the clone list itself:
-namely the system name and the last time the file was updated. This
-information is not used by Retool, its main purpose is to make
-maintenance easier.
+The description key holds information related to the clone list itself: namely
+the system name and the last time the file was updated. This information is not
+used by Retool, its main purpose is to make maintenance easier.
 
 ### Compilations
 
@@ -58,9 +57,9 @@ Titles are listed as full names inside a single array.
 
 ### Overrides
 
-Overrides change how Retool treats a title, by assigning it a different
-short name. This is particularly useful to work around problems where
-games have the same name, but are entirely different in content.
+Overrides change how Retool treats a title, by assigning it a different short
+name. This is particularly useful to work around problems where games have the
+same name, but are entirely different in content.
 
 For example, Japan's _King's Field_ was never released in the USA.
 _King's Field_ in the USA is known as _King's Field II_ in Japan.
@@ -78,8 +77,8 @@ The format is as follows:
 
 `"full or tag free title to override": ["new short name": boolean]`
 
-When the boolean is set to `False`, the key is matched against the
-title's tag free name. When set to `True`, it's matched against the full name.
+When the boolean is set to `False`, the key is matched against the title's tag
+free name. When set to `True`, it's matched against the full name.
 
 You can also force Retool to match a title with another title in the dat file
 by setting the new short name to the same as other title's short name:
@@ -96,15 +95,15 @@ Conditional overrides only happen when a specific region is ordered higher than
 another in `user-config.yaml`.
 
 Set the key to the full name of the title, then inside a dictionary add the new
-short name under `new_group`, and what `region` needs to be `higher_than` another
-region for the override to take place.
+short name under `new_group`, and what `region` needs to be `higher_than`
+another region for the override to take place.
 
 In the following example, When Japan is set higher than Europe,
 _Dragon Blaze (Europe)_ and _Sol Divide (Europe)_ become clones of
-_Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze (Japan)_. However, if
-Europe is higher than Japan, then
-_Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze (Japan)_ becomes a
-clone of _Dragon Blaze (Europe)_, and _Sol Divide (Europe)_ is left alone.
+_Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze (Japan)_.
+However, if Europe is higher than Japan, then
+_Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze (Japan)_ becomes
+a clone of _Dragon Blaze (Europe)_, and _Sol Divide (Europe)_ is left alone.
 
 It is rare to use a conditional override, and often it's used to make sure there
 aren't any clashes when exporting in a
@@ -160,10 +159,10 @@ in the `default_region_order` key in `internal-config.json` to guide you.
 
 The `1` at the end of the array containing _007 - Russia yori Ai o Komete_
 is that title's priority. A priority is a number from 1&ndash;10, where 1 is
-the highest. The key for a title is always set to priority 1. For the most
-part, you'll usually be setting the priority to 1 &mdash; this means it is
-equal priority with the title in the key, and what title gets selected as the
-1G1R title will depend on region order and other user settings.
+the highest. The key for a title is always set to priority 1. For the most part,
+you'll usually be setting the priority to 1 &mdash; this means it is equal
+priority with the title in the key, and what title gets selected as the 1G1R
+title will depend on region order and other user settings.
 
 You'll only need to use priorities 2&ndash;10 if a single region contains
 multiple versions of a title with different names. In this case, priority
@@ -335,5 +334,5 @@ Fahrenheit  | Fahrenheit (Europe) (En,Fr,De,Es,It) |
 Indigo Prophecy | Indigo Prophecy (USA) |
 
 Because USA is set to first in the region order, English is also set to first in
-the implied language order. As Fahrenheit explicitly supports English (En), it is
-selected as the 1G1R title due to having a `0` priority.
+the implied language order. As Fahrenheit explicitly supports English (En), it
+is selected as the 1G1R title due to having a `0` priority.

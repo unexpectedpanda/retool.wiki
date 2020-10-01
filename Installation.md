@@ -38,7 +38,8 @@ Fear not! You can get going in a few steps:
 
 1. Make sure you're connected to the internet for the entire procedure.
 1. Download [Python](https://www.python.org/downloads/) and run the installer.
-1. On the first screen, select **Add Python [version] to PATH**, then click **INSTALL NOW**.
+1. On the first screen, select **Add Python [version] to PATH**, then click
+   **INSTALL NOW**.
 1. After the installation completes,
    [download the most recent release of Retool as a ZIP file](https://github.com/unexpectedpanda/retool/archive/master.zip),
    then extract it to a folder of your choice.
@@ -46,8 +47,8 @@ Fear not! You can get going in a few steps:
 1. When the command line window disappears, double click `retool-gui.py` to
    run Retool.
 
-From this point onwards, you'll only need to double click `retool-gui.py` to run the
-program.
+From this point onwards, you'll only need to double click `retool-gui.py` to run
+the program.
 
 When opportunity presents, take time to learn the command line &mdash; it can do
 some pretty cool things!

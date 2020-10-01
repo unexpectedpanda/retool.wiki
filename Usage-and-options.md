@@ -50,9 +50,8 @@ they will be included if you select any of their respective languages:
 ## Options
 
 * `-o <output folder>` Set an output folder
-  (for use with Clonerel, [not dat managers](/unexpectedpanda/retool/wiki/Usage-and-options#export-in-legacy-parentclone-dat-form))
 * `--log` Also export a list of what titles have been kept and removed in the
-  output dat
+  output dat/s
 * `--errors` Verbose mode: report clone list errors
 * `-x` Export dat in legacy parent/clone format
 * `-g` Enable most filters (-bcdefmrs)
@@ -82,31 +81,8 @@ When you set the `-x` option, Retool exports a dat with parent/clone
 relationships intact. You shouldn't use this dat with dat managers. It's
 purely for use with Clonerel, and for analyzing how title relationships change
 as Redump and No-Intro update their databases via diffing in an IDE. Basically,
-unless you're updating clone lists, leave this option alone.
-
-Why not use a parent/clone dat with a dat manager? Usually, parent/clone dats
-help dat managers like CLRMAMEPro to create 1G1R sets. After loading the dat
-into the dat manager, you set your desired regions and region order, and
-whether or not to filter languages (assuming the dat has `<release>` tags
-properly set up &mdash; something which is vanishingly rare). You then trust the
-dat manager to choose the perfect parent title for you from your favorite
-region, discarding the clones from other regions.
-
-Dat managers don't have a concept of title priority though. For example,
-what happens when there are two copies of the same title from the same region,
-but they have different names? Or different version numbers? Which title does
-the dat manager choose then?
-
-Retool figures this out for you. It even identifies the languages of each
-title by using multiple sources &mdash; the implied language spoken in the region
-the title is from, languages explicitly listed in the title's filename, and
-languages listed on Redump's website, which aren't always included in
-filenames. After you set up `user-config.yaml` to your liking, Retool's
-standard output is already 1G1R, meaning you don't need to select regions
-or languages in your dat manager.
-
-Moral of the story? Don't use `-x` dats in a dat manager. Just use the
-standard output.
+unless you're updating clone lists, leave this option alone, and just use
+Retool's standard output.
 
 ### Bad dumps
 
@@ -192,8 +168,8 @@ is identical to the regular release. In these cases, the "editions" have been
 set as the default parent, without the need for the `-s` option.
 
 Also at a certain point in time, there were "limited" or "special" editions
-that were actually the demo version of the game &mdash; making them truly "limited"
-and "special".
+that were actually the demo version of the game &mdash; making them truly
+"limited" and "special".
 
 ##### Superset exclusions
 

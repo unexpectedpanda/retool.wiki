@@ -21,16 +21,10 @@ different from the parent. If you load a clone game in MAME, it's smart enough
 to load the base files from the parent, and any of the modified files it needs
 from the clone.
 
-While people have used parent/clone relationships to try to achieve 1G1R status
-for collections outside of MAME, realistically the system
-[breaks down](/unexpectedpanda/retool/wiki/Usage-and-options#export-in-legacy-parentclone-dat-form)
-when you're talking about trying to differentiate large, single-file disc images
-instead of a few individual files that are modified from a parent.
-
 In the case of Retool, when we refer to parent, we're using the term to mean the
 canonical, 1G1R version of the title you want, whereas all other versions are
-considered clones &mdash; and aren't included in the output dat unless you set `-x`
-as an option.
+considered clones &mdash; and aren't included in the output dat unless you set
+`-x` as an option.
 
 
 ## Clone lists
@@ -94,13 +88,13 @@ tag free names still include regions and languages.
 ## Implied languages
 
 An implied language is the dominant known language for a region. For the USA,
-it's English. For Brazil, it's Portuguese. Implied languages are used
-when a title doesn't have languages listed explicitly in its filename, or
-in the Redump database.
+it's English. For Brazil, it's Portuguese. Implied languages are used when a
+title doesn't have languages listed explicitly in its filename, or in the Redump
+database.
 
-Implied languages help Retool to determine the intent of the user when it
-comes to selecting parents. For example, say a user has set the following
-region order:
+Implied languages help Retool to determine the intent of the user when it comes
+to selecting parents. For example, say a user has set the following region
+order:
 
 1. USA
 1. Canada
@@ -108,14 +102,14 @@ region order:
 If the Canadian version of a title is better than the USA version, because
 Retool knows these are both predominantly English-speaking nations, it can
 choose to ignore the region priority and select the Canadian title instead.
-Note that this only applies to titles that are manually set in clone lists
-with a priority of `0`.
+Note that this only applies to titles that are manually set in clone lists with
+a priority of `0`.
 
 Implied languages are also used in situations where Retool has to choose
-between two titles of the same region, but with different language support.
-It will refer to the user's region order, and the related implied language
-for each region to see which languages are more important to the user, and
-thus which version of the title to keep.
+between two titles of the same region, but with different language support. It
+will refer to the user's region order, and the related implied language for each
+region to see which languages are more important to the user, and thus which
+version of the title to keep.
 
 Some regions don't have an implied language. For example, a title from Asia
 could be in Chinese, Japanese, English, or otherwise, but because you can never
