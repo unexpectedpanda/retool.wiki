@@ -73,7 +73,7 @@ they will be included if you select any of their respective languages:
 
 ### More options information
 
-There are nuances to each of the options you should be aware of before using
+There are nuances to some of the options you should be aware of before using
 them.
 
 #### Export in legacy parent/clone dat form
