@@ -76,26 +76,6 @@ they will be included if you select any of their respective languages:
 There are nuances to each of the options you should be aware of before using
 them.
 
-#### Filter languages
-
-The `user-config.yaml` file contains a `language filter` section. When you set
-the `-l` option in Retool, this section is referenced and Retool will only
-include titles that contain the languages listed there. The order doesn't
-matter here, just the content. Comment out languages you don't want to include
-by adding a `#` to the beginning of the line. You can't process a dat file only
-by languages -- you must also set a region order.
-
-Titles with a region of "Unknown" will be included no matter which language you
-filter by. If titles in the following regions don't have languages specified,
-they will be included if you select any of their respective languages:
-
-- **Asia** &mdash; English, Chinese, Japanese
-- **Hong Kong, Taiwan** &mdash; Chinese, English
-- **Latin America** &mdash; Spanish, Portuguese
-- **South Africa** &mdash; Afrikaans, English
-- **Switzerland** &mdash; German, French, Italian
-- **Ukraine** &mdash; Ukranian, Russian
-
 #### Export in legacy parent/clone dat form
 
 When you set the `-x` option, Retool exports a dat with parent/clone
