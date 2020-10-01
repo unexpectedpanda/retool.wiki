@@ -88,7 +88,7 @@ Why not use a parent/clone dat with a dat manager? Usually, parent/clone dats
 help dat managers like CLRMAMEPro to create 1G1R sets. After loading the dat
 into the dat manager, you set your desired regions and region order, and
 whether or not to filter languages (assuming the dat has `<release>` tags
-properly set up -- something which is vanishingly rare). You then trust the
+properly set up &mdash; something which is vanishingly rare). You then trust the
 dat manager to choose the perfect parent title for you from your favorite
 region, discarding the clones from other regions.
 
@@ -98,7 +98,7 @@ but they have different names? Or different version numbers? Which title does
 the dat manager choose then?
 
 Retool figures this out for you. It even identifies the languages of each
-title by using multiple sources -- the implied language spoken in the region
+title by using multiple sources &mdash; the implied language spoken in the region
 the title is from, languages explicitly listed in the title's filename, and
 languages listed on Redump's website, which aren't always included in
 filenames. After you set up `user-config.yaml` to your liking, Retool's
@@ -192,7 +192,7 @@ is identical to the regular release. In these cases, the "editions" have been
 set as the default parent, without the need for the `-s` option.
 
 Also at a certain point in time, there were "limited" or "special" editions
-that were actually the demo version of the game -- making them truly "limited"
+that were actually the demo version of the game &mdash; making them truly "limited"
 and "special".
 
 ##### Superset exclusions
