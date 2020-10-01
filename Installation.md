@@ -10,7 +10,7 @@ Terminal, Command Prompt, or whatever the CLI is on your system, and type:
 pip install bs4 lxml strictyaml pysimpleguiqt
 ```
 
-#### I'm seeing a libxcb error in Linux
+#### I'm seeing a libxcb error in Linux when using retool-gui.py
 
 Looks like some installs are a bit wonky when it comes to libxcb. This worked
 for me on a fresh install of Ubuntu 20.04:
@@ -18,6 +18,20 @@ for me on a fresh install of Ubuntu 20.04:
 ```
 sudo apt-get install libxcb-randr0-dev libxcb-xtest0-dev libxcb-xinerama0-dev libxcb-shape0-dev libxcb-xkb-dev
 ```
+
+#### Troubleshooting Python
+
+Some systems have the Python 3.x binary installed separately as `python3`.
+You might need to run this instead of `python`.
+
+#### Troubleshooting pip
+
+* Some systems have multiple versions of Python installed. You might need to
+run `pip3` instead of `pip`.
+* Python will complain that the `bs4` module doesn't exist if `pip`
+is installing modules to the wrong folder for Python 3.x access. If using
+`pip3` instead of `pip` doesn't fix the issue, do a web search to solve the
+problem on your OS of choice.
 
 ### For Windows users only familiar with graphical interfaces
 Fear not! You can get going in a few steps:
@@ -37,17 +51,3 @@ program.
 
 When opportunity presents, take time to learn the command line &mdash; it can do
 some pretty cool things!
-
-### Troubleshooting Python
-
-Some systems have the Python 3.x binary installed separately as `python3`.
-You might need to run this instead of `python`.
-
-### Troubleshooting pip
-
-* Some systems have multiple versions of Python installed. You might need to
-run `pip3` instead of `pip`.
-* Python will complain that the `bs4` module doesn't exist if `pip`
-is installing modules to the wrong folder for Python 3.x access. If using
-`pip3` instead of `pip` doesn't fix the issue, do a web search to solve the
-problem on your OS of choice.
