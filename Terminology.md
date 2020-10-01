@@ -1,13 +1,15 @@
 To understand how Retool works, first you need to understand some terminology.
 
-### 1G1R
+
+## 1G1R
 
 "One game, one rom." The "rom" bit aside, 1G1R is an ideal that states that
 for the many, many different versions of a single title that are available
 around the world, you should only really possess one. It then becomes a
 question of which one...
 
-### Parent/clone
+
+## Parent/clone
 
 Dat files can mark titles as being a "parent" or "clone" of one another &mdash;
 effectively setting up a relationship between two or more titles.
@@ -30,7 +32,8 @@ canonical, 1G1R version of the title you want, whereas all other versions are
 considered clones &mdash; and aren't included in the output dat unless you set `-x`
 as an option.
 
-### Clone lists
+
+## Clone lists
 
 Clone lists are JSON files that manually define relationships between titles
 that Retool ordinarily wouldn't automatically pick up. They're useful both for
@@ -45,7 +48,8 @@ parent/clone detection is used.
 
 [Learn more about clone lists](clone-lists)
 
-### Normalized disc names
+
+## Normalized disc names
 
 Retool attempts to align all naming variants for discs to the one standard
 &mdash; that is, variants like _(Disc 1)_, _(Disc A)_, _(Disco Uno)_, and
@@ -54,7 +58,8 @@ is what is used throughout clone lists. This only affects the short name
 and tag free name of a title &mdash; the full name as defined by Redump still
 survives in the output dat file.
 
-### Short names
+
+## Short names
 
 Retool uses the _short name_ of titles to automatically group like titles
 together. The short name is what it sounds like &mdash; a stripped down version
@@ -77,14 +82,16 @@ having to specifically name every region and language variant of a title.
 To see exactly which tags are stripped, check the `ignore_tags`,
 `promote_editions`, and `demote_editions` arrays in `internal-config.json`.
 
-### Tag free names
+
+## Tag free names
 
 The tag free name is the full name of a title, with disc names normalized,
 and tags stripped from it as defined in the  `ignore_tags`, `promote_editions`,
 and `demote_editions` arrays in `internal-config.json`. Unlike short names,
 tag free names still include regions and languages.
 
-### Implied languages
+
+## Implied languages
 
 An implied language is the dominant known language for a region. For the USA,
 it's English. For Brazil, it's Portuguese. Implied languages are used

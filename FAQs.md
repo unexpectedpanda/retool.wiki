@@ -47,7 +47,7 @@ considered their own games.
 
 #### What do the warnings about clones, overrides, or compilations not being found mean?
 
-Ah, you've turned on verbose mode with `-v`. These warnings tell you that
+Ah, you've turned on verbose mode with `--errors`. These warnings tell you that
 titles listed in the relevant clone list can't be found in the input dat
 file.
 

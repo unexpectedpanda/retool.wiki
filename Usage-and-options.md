@@ -1,14 +1,17 @@
-Retool is a command line tool. If you have Python, you use it with the
-following syntax:
+Retool comes in two flavours: GUI and CLI. To run the GUI, you use
+`retool-gui.py`. What follows is instructions on how to use the
+CLI version, `retool.py`.
+
+Retool uses the following syntax:
 
 ```shell
-python retool.py -i <input dat/folder> <options>
+python retool.py <input dat/folder> <options>
 ```
 
 Alternatively, your system might be configured to run the py file directly:
 
 ```shell
-retool.py -i <input dat/folder> <options>
+retool.py <input dat/folder> <options>
 ```
 
 A new dat file is automatically generated, the original file isn't altered.
@@ -16,6 +19,7 @@ A new dat file is automatically generated, the original file isn't altered.
 Edit the `user-config.yaml` file to set region order and filter languages.
 Remove languages or regions by adding a `#` to the beginning of the relevant
 line to comment it out.
+
 
 ## The user-config.yaml file
 
@@ -29,18 +33,30 @@ option in Retool, this section is referenced and Retool will only include
 titles that contain the languages listed there. The order doesn't matter here,
 just the content. Comment out languages you don't want to include by adding a
 `#` to the beginning of the line. You can't process a dat file only by
-languages -- you must also set a region order.
+languages &mdash; you must also set a region order.
+
+Titles with a region of "Unknown" will be included no matter which language you
+filter by. If titles in the following regions don't have languages specified,
+they will be included if you select any of their respective languages:
+
+- **Asia** &mdash; English, Chinese, Japanese
+- **Hong Kong, Taiwan** &mdash; Chinese, English
+- **Latin America** &mdash; Spanish, Portuguese
+- **South Africa** &mdash; Afrikaans, English
+- **Switzerland** &mdash; German, French, Italian
+- **Ukraine** &mdash; Ukranian, Russian
+
 
 ## Options
 
 * `-o <output folder>` Set an output folder
-* `-x` Export dat in legacy parent/clone format
-* `-y` Also export a list of what titles have been kept and removed in the
-  output dat
   (for use with Clonerel, [not dat managers](/unexpectedpanda/retool/wiki/Usage-and-options#export-in-legacy-parentclone-dat-form))
-* `-v` Verbose mode: report clone list errors
-* `-l` Filter languages using a list (see `user-config.yaml`)
-* `-g` Enable most filters (-b -c -d -e -f -m -r -s)
+* `--log` Also export a list of what titles have been kept and removed in the
+  output dat
+* `--errors` Verbose mode: report clone list errors
+* `-x` Export dat in legacy parent/clone format
+* `-g` Enable most filters (-bcdefmrs)
+* `-l` Filter by languages using a list (see `user-config.yaml`)
 * `-s` Enable supersets: special editions, game of the year
   editions, and collections replace standard editions
 * `-a` Exclude applications

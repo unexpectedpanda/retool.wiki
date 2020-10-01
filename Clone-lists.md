@@ -9,7 +9,15 @@ header of an input dat, then looking for a matching filename in the
 `clonelists` folder. If the matching file isn't found, then only Retool's
 automatic parent/clone detection is used.
 
+
+## Updating clone lists
+
+You can update them from the GUI using the **File** menu, by running
+`updateclonelists.py`, or by downloading them yourself from this repository.
+
+
 ## Editing and creating clone lists
+
 If you're going to edit or create clone lists, you'll need to understand
 JSON, arrays, objects, full names,
 [short names](/unexpectedpanda/retool/wiki/Terminology#short-names), and how
@@ -177,6 +185,7 @@ region priority , the coverdisc is set to priority 2.
 ```
 
 #### Special priorities: supersets
+
 There are two special priorities. A priority of `-1` is reserved exclusively
 for supersets. If a superset title has less discs than its original, it needs
 to be listed against all the original discs. For example:
