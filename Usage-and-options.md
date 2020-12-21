@@ -56,15 +56,18 @@ they will be included if you select any of their respective languages:
 * `-x` Export dat in legacy parent/clone format
 * `-g` Enable most filters (-bcdefmrs)
 * `-l` Filter by languages using a list (see `user-config.yaml`)
-* `-s` Enable supersets: special editions, game of the year
-  editions, and collections replace standard editions
+* `-s` Supersets (special editions, game of the year editions, and collections)
+       replace standard editions
 * `-a` Exclude applications
 * `-b` Exclude bad dumps
 * `-c` Exclude compilations with no unique titles
 * `-d` Exclude demos and samples
 * `-e` Exclude educational titles
-* `-f` Exclude coverdiscs
-* `-m` Exclude multimedia titles
+* `-f` Exclude coverdiscs (discs attached to the front of magazines)
+* `-i` Exclude audio titles (these might be used as soundtracks for games)
+* `-j` Exclude video titles
+* `-k` Exclude BIOS titles (No-Intro only)
+* `-m` Exclude multimedia titles (these might include games)
 * `-n` Exclude pirate titles
 * `-p` Exclude preproduction titles (alphas, betas, prototypes)
 * `-r` Exclude promotional titles
@@ -84,27 +87,24 @@ as Redump and No-Intro update their databases via diffing in an IDE. Basically,
 unless you're updating clone lists, leave this option alone, and just use
 Retool's standard output.
 
+### Applications
+
+When you set the `-a` option, any title with the category of _Applications_, or
+that contains the following text is excluded from the output dat:
+
+* (Program)
+* (Test Program)
+
 ### Bad dumps
 
 When you set the `-b` option, any title containing the text `[b]` in the
 input dat is removed from the output dat.
 
-#### Demos
+### BIOS
 
-When you set the `-d` option, any title with the category of _Demos_ in the
-input dat is removed from the output dat. Titles that contain the
-following text are also removed:
-
-* _(@barai)_
-* _(Demo)_
-* _(Sample)_
-* _(Taikenban)_
-* _Trial Edition_
-
-This is because Redump sometimes misses adding demos to the
-_Demos_ category, or adds them to another category that takes priority like
-_Bonus Discs_. No-Intro also doesn't use categories in their dats, so
-it has to be implied from the title.
+When you set the `-k` option, any title containing the text `[BIOS]` in the
+input dat is removed from the output dat. This should only apply to No-Intro
+dats.
 
 #### Compilations
 
@@ -136,6 +136,23 @@ The following are not considered compilations:
   demoted to a compilation, and the original, newer titles are kept instead.
 * Demos &mdash; Demo compilations aren't removed with `-c`, but will be
   removed if you set `-d`.
+
+#### Demos and samples
+
+When you set the `-d` option, any title with the category of _Demos_ in the
+input dat is removed from the output dat. Titles that contain the
+following text are also removed:
+
+* _(@barai)_
+* _(Demo)_
+* _(Sample)_
+* _(Taikenban)_
+* _Trial Edition_
+
+This is because Redump sometimes misses adding demos to the
+_Demos_ category, or adds them to another category that takes priority like
+_Bonus Discs_. No-Intro also doesn't use categories in their dats, so
+it has to be implied from the title.
 
 #### Promotional titles
 
