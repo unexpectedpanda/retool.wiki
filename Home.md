@@ -11,7 +11,7 @@ their 1G1R modes, as Retool will have already done the work for you.
 ![Retool GUI](https://github.com/unexpectedpanda/retool/wiki/images/retool-gui.png)
 
 * [Installation](Installation)
-* [Usage and options](Usage-and-options)
+* [Usage and options (CLI)](Usage-and-options-(CLI))
 * [Terminology](Terminology)
 * [How Retool chooses a parent](How-Retool-chooses-a-parent)
 * [Clone lists](Clone-lists)
