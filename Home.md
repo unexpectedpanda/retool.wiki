@@ -2,8 +2,6 @@ Retool converts [Redump](http://redump.org/) and
 [No-Intro](https://www.no-intro.org/) dats to 1G1R, doing a better job than
 dat managers with parent/clone dats. It has both GUI and CLI versions.
 
-test
-
 You'll still need a dat manager to use the files Retool creates, such as
 [CLRMamePro](https://mamedev.emulab.it/clrmamepro/),
 [RomVault](https://www.romvault.com/), or
