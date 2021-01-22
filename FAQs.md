@@ -29,38 +29,6 @@ While there are many greys here, remasters and remakes are generally
 considered their own games.
 
 
-#### What's the "Use suggested region order for English speakers" about in Retool GUI?
-
-It provides a region order that includes all regions, but with a priority tilted
-towards English speakers and 60Hz territories. Some choices might look odd at
-first glance, so here's the reasoning:
-
-1. USA tends to be the original version of most titles, always includes English,
-   and runs at 60Hz for older consoles.
-2. World usually indicates a title that serviced USA, Japan, and Europe, and
-   should be 60Hz for older consoles.
-3. Canadian titles are in English and 60Hz. IIRC, there's only one Canadian
-   title that is French only and doesn't have English included.
-4. UK titles are in English and 50Hz.
-5. Australian titles are in English and 50Hz.
-6. Thailand and Singapore are near the top because all of their titles in the
-   Redump database include English.
-7. Europe is as far down as it is because there are plenty of non-English
-   European games, and it runs at 50Hz.
-
-The order then progresses through Asian regions that are likely to have English
-versions, with Japan boosted up here as it's a hugely important region for video
-games. It's then followed by regions that predominantly speak these languages:
-Spanish, Portuguese, French, German, Italian, and Chinese. The remaining regions
-are based on how many titles each has in the Redump database.
-
-If you're looking to have an English only set, in addition to the region order
-make sure in the **Languages** tab to move **English** to the
-**Filter by these languages** field. If you do this, you might want to move
-Japan above UK, just in case you can get a 60Hz English supporting title instead
-of a 50Hz one.
-
-
 #### Why are there still demos included in my 1G1R dat when there's a full version available?
 
 Demos are weird to deal with. Some provide a unique experience compared to the

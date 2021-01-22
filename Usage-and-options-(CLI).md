@@ -1,6 +1,6 @@
-Retool comes in two flavours: GUI and CLI. To run the GUI, you use
-`retool-gui.py`. What follows is instructions on how to use the
-CLI version, `retool.py`.
+**Using Retool GUI? [Read the GUI version of this document](Usage-and-options-(GUI)).**
+
+---
 
 Retool uses the following syntax:
 
@@ -53,7 +53,8 @@ they will be included if you select any of their respective languages:
 * `--log` Also export a list of what titles have been kept and removed in the
   output dat/s
 * `--errors` Verbose mode: report clone list errors
-* `--filters` Don't load custom global and system filters from the user-defined folder
+* `--filters` Don't load custom global and system filters from the
+  `user-filters` folder
 * `-x` Export dat in legacy parent/clone format
 * `-g` Enable most filters (-bcdefjkrs)
 * `-l` Filter by languages using a list (see `user-config.yaml`)
@@ -79,6 +80,10 @@ they will be included if you select any of their respective languages:
 There are nuances to some of the options you should be aware of before using
 them.
 
+#### Don't load custom global and system filters
+
+[Learn more about custom filters](Custom-filters-(CLI)).
+
 #### Export in legacy parent/clone dat form
 
 When you set the `-x` option, Retool exports a dat with parent/clone
@@ -88,28 +93,27 @@ as Redump and No-Intro update their databases via diffing in an IDE. Basically,
 unless you're updating clone lists, leave this option alone, and just use
 Retool's standard output.
 
-### Applications
+#### Applications
 
 When you set the `-a` option, any title with the category of _Applications_, or
 that contains the following text is excluded from the output dat:
 
-* (Program)
-* (Test Program)
+* _(Program)_
+* _(Test Program)_
 
-### Bad dumps
+#### Bad dumps
 
-When you set the `-b` option, any title containing the text `[b]` in the
-input dat is removed from the output dat.
+When you set the `-b` option, any title containing the text _[b]_ in the
+input dat is excluded from the output dat.
 
-### BIOS
+#### BIOS
 
-When you set the `-k` option, any title containing the text `[BIOS]` in the
-input dat is removed from the output dat. This should only apply to No-Intro
-dats.
+When you set the `-k` option, any title containing the text _[BIOS]_, or the
+category _Console_ in the input dat is excluded from the output dat.
 
 #### Compilations
 
-When you set the `-c` option, compilations found in the input dat are removed
+When you set the `-c` option, compilations found in the input dat are excluded
 from the output dat.
 
 There are a lot of grey areas in defining what a compilation is. For the most
@@ -135,18 +139,18 @@ The following are not considered compilations:
   expanded editions (for example, _Assassin's Creed - Heritage Collection_
   doesn't include the _Assassin's Creed II - Game of the Year_ DLC), then it is
   demoted to a compilation, and the original, newer titles are kept instead.
-* Demos &mdash; Demo compilations aren't removed with `-c`, but will be
-  removed if you set `-d`.
+* Demos &mdash; Demo compilations aren't excluded with `-c`, but will be
+  excluded if you set `-d`.
 
 #### Demos and samples
 
 When you set the `-d` option, any title with the category of _Demos_ in the
-input dat is removed from the output dat. Titles that contain the
-following text are also removed:
+input dat is excluded from the output dat. Titles that contain the
+following text are also excluded:
 
 * _(@barai)_
-* _(Demo)_
-* _(Sample)_
+* _(Demo [0-9])_
+* _(Sample [0-9])_
 * _(Taikenban)_
 * _Trial Edition_
 
@@ -158,7 +162,7 @@ it has to be implied from the title.
 #### Promotional titles
 
 When you set the `-r` option, titles that contain the following text in the
-input dat are removed from the output dat:
+input dat are excluded from the output dat:
 
 * _(Promo)_
 * _EPK_
