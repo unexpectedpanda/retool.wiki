@@ -86,7 +86,7 @@ defining optional prefixes and suffixes to add to each line if you've used the
 
 ### More option information
 
-There is extra nuance to each option, which the following content details.
+The full explanation for each option is explored in the following content.
 #### Also output lists of what titles have been kept, removed, and identified as clones by Retool (--log)
 
 Outputs a pair of text files that lists the titles Retool has kept, removed, and
