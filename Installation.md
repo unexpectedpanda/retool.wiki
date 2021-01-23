@@ -32,10 +32,10 @@ pip install bs4 lxml strictyaml pysimpleguiqt
 On systems that have both Python 2 and 3 installed, you might need to run `pip3`
 instead of `pip`.
 
-#### retool-gui.py on Linux
+### Linux
 
-If you get a libxcb error in Linux, this fixed the problem for me in Ubuntu
-20.04:
+If you get a libxcb error in Linux when launching `retool-gui.py`, this fixed
+he problem for me in Ubuntu 20.04:
 
 ```
 sudo apt-get install libxcb-randr0-dev libxcb-xtest0-dev libxcb-xinerama0-dev libxcb-shape0-dev libxcb-xkb-dev
