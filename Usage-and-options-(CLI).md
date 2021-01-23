@@ -120,7 +120,7 @@ Retool's standard output.
 
 #### Filter by languages (-l)
 
-Filter by user-defined languages. Refer to [The user-config.yaml file](#the-user-config-yaml-file).
+Filter by user-defined languages. Refer to [The user-config.yaml file](#the-user-configyaml-file).
 
 #### Supersets replace standard editions (-s)
 
