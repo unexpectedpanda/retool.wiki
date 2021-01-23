@@ -12,6 +12,7 @@ their 1G1R modes, as Retool will have already done the work for you.
 
 * [Installation](Installation)
 * [Usage and options (CLI)](Usage-and-options-(CLI))
+* [Usage and options (GUI)](Usage-and-options-(GUI))
 * [Custom filters (CLI)](Custom-filters-(CLI))
 * [Custom filters (GUI)](Custom-filters-(GUI))
 * [Terminology](Terminology)

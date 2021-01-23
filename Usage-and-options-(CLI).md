@@ -8,6 +8,9 @@ Retool uses the following syntax:
 python retool.py <input dat/folder> <options>
 ```
 
+On systems that have both Python 2 and 3 installed, you might need to run
+`python3` instead of `python`.
+
 Alternatively, your system might be configured to run the py file directly:
 
 ```shell
@@ -46,16 +49,22 @@ they will be included if you select any of their respective languages:
 - **Switzerland** &mdash; German, French, Italian
 - **Ukraine** &mdash; Ukranian, Russian
 
+Finally, you will find the `prefix` and `suffix` sections. These are for
+defining optional prefixes and suffixes to add to each line if you've used the
+`--list` option.
+
 
 ## Options
 
 * `-o <output folder>` Set an output folder
-* `--log` Also export a list of what titles have been kept and removed in the
-  output dat/s
+* `--log` Also output lists of what titles have been kept, removed, and
+  identified as clones by Retool, organized by type
+* `--list` Also output a list of just the 1G1R title names. You can optionally
+  add a prefix and suffix to each line (see `user-config.yaml`)
 * `--errors` Verbose mode: report clone list errors
-* `--filters` Don't load custom global and system filters from the
-  `user-filters` folder
-* `-x` Export dat in legacy parent/clone format
+* `--nofilters` Don't load custom global and system filters from the user-defined
+  folder
+* `-x` Output dat in legacy parent/clone format
 * `-g` Enable most filters (-bcdefjkrs)
 * `-l` Filter by languages using a list (see `user-config.yaml`)
 * `-s` Supersets (special editions, game of the year editions, and collections)
@@ -75,16 +84,32 @@ they will be included if you select any of their respective languages:
 * `-r` Exclude promotional titles
 * `-u` Exclude unlicensed titles
 
-### More options information
+### More option information
 
-There are nuances to some of the options you should be aware of before using
-them.
+There is extra nuance to each option, which the following content details.
+#### Also output lists of what titles have been kept, removed, and identified as clones by Retool (--log)
 
-#### Don't load custom global and system filters
+Outputs a pair of text files that lists the titles Retool has kept, removed, and
+identified as a clone in the input dat file. These are organized by type.
+
+#### Also output a list of just the 1G1R title names (--list)
+
+Outputs a text files with each 1G1R title name on its own line. You can
+optionally define a prefix and suffix to add to each line in `user-config.yaml`.
+If the prefix starts with http://, https://, or ftp://, each line will be URL
+encoded.
+
+#### Verbose mode: report clone list errors (--errors)
+
+If a clone or parent isn't found in the current clone list, Retool reports this
+during processing. Useful for tracking down issues when Redump or No-Intro
+updates their dat files.
+
+#### Don't load custom global and system filters (--nofilters)
 
 [Learn more about custom filters](Custom-filters-(CLI)).
 
-#### Export in legacy parent/clone dat form
+#### Output dat/s in legacy parent/clone format (-x)
 
 When you set the `-x` option, Retool exports a dat with parent/clone
 relationships intact. You shouldn't use this dat with dat managers. It's
@@ -93,82 +118,11 @@ as Redump and No-Intro update their databases via diffing in an IDE. Basically,
 unless you're updating clone lists, leave this option alone, and just use
 Retool's standard output.
 
-#### Applications
+#### Filter by languages (-l)
 
-When you set the `-a` option, any title with the category of _Applications_, or
-that contains the following text is excluded from the output dat:
+Filter by user-defined languages. Refer to [The user-config.yaml file](#the-user-config-yaml-file).
 
-* _(Program)_
-* _(Test Program)_
-
-#### Bad dumps
-
-When you set the `-b` option, any title containing the text _[b]_ in the
-input dat is excluded from the output dat.
-
-#### BIOS
-
-When you set the `-k` option, any title containing the text _[BIOS]_, or the
-category _Console_ in the input dat is excluded from the output dat.
-
-#### Compilations
-
-When you set the `-c` option, compilations found in the input dat are excluded
-from the output dat.
-
-There are a lot of grey areas in defining what a compilation is. For the most
-part, Retool adheres to the following guidelines:
-
-* Compilations are discs that include multiple titles that aren't part of the
-  same game series. For example, _Project-X & Ultimate Body Blows_ is a
-  compilation, but _Ico & Shadow of the Colossus Collection, The_, is not.
-* If a compilation features a unique game that isn't already in the dat for the
-  same country, the compilation is kept.
-* If a disc features full games, demos, and utilities, and all the full
-  games are already accounted for in the same country, it's considered a
-  compilation. If it only features one full game, it's considered a clone.
-  Content that isn't a full game is ignored.
-
-The following are not considered compilations:
-
-* Collections &mdash; As a general rule, collections tend to include the latest
-  versions of a series of games. For example,
-  _Assassin's Creed - Ezio Trilogy_ includes _Assassin's Creed II_,
-  _Assassin's Creed - Brotherhood_, _Assassin's Creed - Revelations_, and some
-  DLC. If a collection only contains the original release of its games, not the
-  expanded editions (for example, _Assassin's Creed - Heritage Collection_
-  doesn't include the _Assassin's Creed II - Game of the Year_ DLC), then it is
-  demoted to a compilation, and the original, newer titles are kept instead.
-* Demos &mdash; Demo compilations aren't excluded with `-c`, but will be
-  excluded if you set `-d`.
-
-#### Demos and samples
-
-When you set the `-d` option, any title with the category of _Demos_ in the
-input dat is excluded from the output dat. Titles that contain the
-following text are also excluded:
-
-* _(@barai)_
-* _(Demo [0-9])_
-* _(Sample [0-9])_
-* _(Taikenban)_
-* _Trial Edition_
-
-This is because Redump sometimes misses adding demos to the
-_Demos_ category, or adds them to another category that takes priority like
-_Bonus Discs_. No-Intro also doesn't use categories in their dats, so
-it has to be implied from the title.
-
-#### Promotional titles
-
-When you set the `-r` option, titles that contain the following text in the
-input dat are excluded from the output dat:
-
-* _(Promo)_
-* _EPK_
-* _Press Kit_
-
-#### Supersets
+#### Supersets replace standard editions (-s)
 
 Supersets include game of the year editions, special editions, expansions and
 refinements of the original title (for example, _Ninja Gaiden Black_ compared
@@ -202,3 +156,121 @@ that were actually the demo version of the game &mdash; making them truly
   _Street Fighter II: Champion Edition_ on the other hand is not a superset of
   _Street Fighter II_, as in addition to the new playable characters, the
   gameplay has changed due to rebalancing.
+
+#### Exclude applications (-a)
+
+When you set the `-a` option, any title with the category of _Applications_ in
+the input dat, or that contains the following text is excluded from the output dat:
+
+* _(Program)_
+* _(Test Program)_
+
+#### Exclude audio titles (-i)
+
+When you set the `-i` option, any title with a category of _Audio_ in the input
+dat will be excluded from the output dat. Some of these titles might be used as
+soundtracks for games.
+
+#### Exclude bad dumps (-b)
+
+When you set the `-b` option, any title containing the text _[b]_ in the
+input dat is excluded from the output dat.
+
+#### Exclude BIOS titles (-k)
+
+When you set the `-k` option, any title containing the text _[BIOS]_, or the
+category _Console_ in the input dat is excluded from the output dat.
+
+#### Exclude compilations (-c)
+
+When you set the `-c` option, compilations found in the input dat are excluded
+from the output dat.
+
+There are a lot of grey areas in defining what a compilation is. For the most
+part, Retool adheres to the following guidelines:
+
+* Compilations are discs that include multiple titles that aren't part of the
+  same game series. For example, _Project-X & Ultimate Body Blows_ is a
+  compilation, but _Ico & Shadow of the Colossus Collection, The_, is not.
+* If a compilation features a unique game that isn't already in the dat for the
+  same country, the compilation is kept.
+* If a disc features full games, demos, and utilities, and all the full
+  games are already accounted for in the same country, it's considered a
+  compilation. If it only features one full game, it's considered a clone.
+  Content that isn't a full game is ignored.
+
+The following are not considered compilations:
+
+* Collections &mdash; As a general rule, collections tend to include the latest
+  versions of a series of games. For example,
+  _Assassin's Creed - Ezio Trilogy_ includes _Assassin's Creed II_,
+  _Assassin's Creed - Brotherhood_, _Assassin's Creed - Revelations_, and some
+  DLC. If a collection only contains the original release of its games, not the
+  expanded editions (for example, _Assassin's Creed - Heritage Collection_
+  doesn't include the _Assassin's Creed II - Game of the Year_ DLC), then it is
+  demoted to a compilation, and the original, newer titles are kept instead.
+* Demos &mdash; Demo compilations aren't excluded with `-c`, but will be
+  excluded if you set `-d`.
+
+#### Exclude coverdiscs (-f)
+
+When you set the `-f` option, any title with a category of _Coverdisc_ in the
+input dat is excluded from the output dat.
+
+#### Exclude demos and samples (-d)
+
+When you set the `-d` option, any title with the category of _Demos_ in the
+input dat is excluded from the output dat. Titles that contain the
+following text are also excluded:
+
+* _(@barai)_
+* _(Demo [0-9])_
+* _(Sample [0-9])_
+* _(Taikenban)_
+* _Trial Edition_
+
+This is because Redump sometimes misses adding demos to the
+_Demos_ category, or adds them to another category that takes priority like
+_Bonus Discs_. No-Intro also doesn't use categories in their dats, so
+it has to be implied from the title.
+
+#### Exclude multimedia titles (-m)
+
+When you set the `-m` option, any title with a category of _Multimedia_ in the
+input dat is excluded from the output dat. These titles might include games.
+
+#### Exclude pirate titles (-n)
+
+When you set the `-n` option, any title containing the text _(Pirate)_ is
+excluded from the output dat.
+
+#### Exclude preproduction titles (-p)
+
+When you set the `-p` option, any title with the category of _Preproduction_ in
+the input dat, or that contains the following text is excluded from the output
+dat:
+
+* _(Alpha [0-99])_
+* _(Beta [0-99])_
+* _(Pre-production)_
+* _(Proto [0-99])_
+* _(Review Code)_
+
+#### Exclude promotional titles (-r)
+
+When you set the `-r` option, titles that contain the following text in the
+input dat are excluded from the output dat:
+
+* _(Promo)_
+* _EPK_
+* _Press Kit_
+
+#### Exclude unlicensed titles (-u)
+
+When you set the `-u` option, any title containing the text _(Unl)_ is excluded
+from the output dat.
+
+#### Exclude video titles (-j)
+
+When you set the `-j` option, any title with a category of _Video_ in the input
+dat will be excluded from the output dat.
