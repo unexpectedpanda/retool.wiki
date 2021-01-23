@@ -329,9 +329,7 @@ A list with each selected 1G1R title per line. You can optionally add a prefix
 and suffix to each line. If you start the prefix with http://, https://, or
 ftp://, each line is URL encoded.
 
-
 ### Custom global and system filters
 
 [Learn more about custom global and system filters](Custom-filters-(GUI)).
-
 
