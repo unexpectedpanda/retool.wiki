@@ -8,38 +8,45 @@ titles that Retool ordinarily wouldn't. They are called
 input boxes in those tabs, files are generated in the `user-filters` folder that
 record your preferences.
 
-This is a power user feature that requires some reading. For the easiest path
-forward, use full matches in your includes and excludes, and read about
-[global versus system filters](#global-versus-system-filters).
-
-> If there is a situation where Retool has genuinely missed a relationship
-> between titles, please don't just create a filter &mdash;
+> If Retool has genuinely missed a relationship between titles, please don't
+> just create a filter &mdash;
 > [create an issue](https://github.com/unexpectedpanda/retool/issues) too so the
 > clone lists or Retool can be updated.
 
+
+## Global versus system filters
+
+There are two different types of custom filters: global and system.
+
+* Global filters apply to all dats you process in Retool.
+* System filters only apply when you load a dat that matches that system (for
+  example, PC Engine). Retool figures out the name of the system from the
+  `<name>` tag in the dat. You need to load a dat in Retool GUI before you
+  can edit its system filters.
+
+The following rules apply when using global and system filters together:
+
+* System includes override all excludes.
+* System excludes override global includes.
+* Global includes override global excludes.
+
+
 ## Includes and excludes
 
-Both the **Custom global filters** and **Custom system filters** tabs have
-**Exclude** and **Include** input boxes. How they work is detailed as follows.
+Both global and system filters have include and exclude lists. Include lists
+contain the titles you want to keep, while exclude lists contain the titles you
+want to remove.
+
+You can specify titles in three different ways: [full matches](#full-matches),
+[partial matches](#partial-matches), and
+[regular expressions](#regular-expressions).
 
 ### Full matches
 
-For the easiest path forward, you can exclusively use full matches when adding
-strings to your excludes and includes. Full matches are prefixed with a pipe
-(`|`). For example, if you put the following text in the **Exclude** input box
-in the **Custom global filters** tab:
+Full matches only apply to titles with the exact same name. You mark a full
+match in an include or exclude list by prefixing the text with a pipe (`|`).
 
-```
-|Do You Think it's Hot (USA)
-```
-
-And the following text in the **Include** input box:
-
-```
-|Do You Think it's Hot (USA) (Alt)
-```
-
-And the input dat contained the following titles:
+For example, if an input dat contains the following titles:
 
 ```
 Do You Think it's Hot (USA)
@@ -48,40 +55,60 @@ It's Pretty Cold (Japan)
 I Can't Find My Hotel (Europe)
 ```
 
-Then:
+And you put the following text in an **Exclude** box:
 
-* `Do You Think it's Hot (USA)` would be removed from the output dat.
-* `Do You Think it's Hot (USA) (Alt)` would be kept in the output dat.
+```
+|Do You Think it's Hot (USA)
+```
 
-Usually, without this override, the `(Alt)` title would be removed by Retool in
-favor of the original.
+Then this title would be removed from the output dat.
+
+If you removed the exclude, then put the following text in an **Include** box:
+
+```
+|Do You Think it's Hot (USA) (Alt)
+```
+
+Then this title would be kept in the output dat, and the final list of titles
+would be:
+
+```
+Do You Think it's Hot (USA)
+Do You Think it's Hot (USA) (Alt)
+It's Pretty Cold (Japan)
+I Can't Find My Hotel (Europe)
+```
+
+The `(Alt)` title would usually be removed by Retool as a clone of the original,
+but the include filter has made sure it's kept.
 
 ### Partial matches
-If they're not prefixed with `|` or `/`, each line in the **Exclude** and
-**Include** input boxes represents a partial match.
+If a line isn't prefixed with `|` (full match) or `/` (regular expression) in an
+**Exclude** or **Include** box, then it's interpreted as a partial match.
 
-For example, if you put the following text in the **Exclude** input box
-in the **Custom global filters** tab:
+A partial match looks for the specified text inside all titles.
+
+For example, if an input dat contains the following titles:
+
+```
+Do You Think it's Hot (USA)
+Do You Think it's Hot (USA) (Alt)
+It's Pretty Cold (Japan)
+I Can't Find My Hotel (Europe)
+```
+
+And you put the following text in an **Exclude** box:
 
 ```
 Hot
 Cold
 ```
 
-And the input dat contained the following titles:
-
-```
-Do You Think it's Hot (USA)
-Do You Think it's Hot (USA) (Alt)
-It's Pretty Cold (Japan)
-I Can't Find My Hotel (Europe)
-```
-
-Every title would be removed from the output dat. `'Cold'` would match
-`It's Pretty Cold (Japan)`, and `'Hot'` would match every other title, as it's
+Every title would be removed from the output dat. `Cold` would match
+`It's Pretty Cold (Japan)`, and `Hot` would match every other title, as it's
 found in both the word `Hot` and `Hotel`.
 
-But let's say we added a string to the **Include** input box:
+But let's say we added this text to an **Include** box as well:
 
 ```
 Ho
@@ -92,24 +119,17 @@ Now a few things would happen:
 * The include for `Ho` would override the exclude for `Hot`.
 * The include for `Ho` would prevent Retool from assigning
   `Do You Think it's Hot (USA) (Alt)` to `Do You Think it's Hot (USA)` as a
-  clone, ensuring _both_ titles end up in the output dat.
+  clone, meaning _both_ titles end up in the output dat.
 
-As you can see, you need to be careful when using partial matches. There are
-some exceptions when it comes to overrides:
-
-* A partial match include will never override a full match exclude.
-* A partial match include will never override a regular expression exclude.
+As you can see, you need to be careful when using partial matches.
 
 ### Regular expressions
 
 If you're familiar with regular expressions (regexes), you know the power (and
-pain) that they can bring. To define an include or exclude as a regex instead of
-a partial string, prefix it with a forward slash (`/`):
-```
-/^I.*
-```
+pain) that they can bring. To define an include or exclude as a regex, prefix it
+with a forward slash (`/`).
 
-If the input dat contained the following titles:
+For example, if an input dat contains the following titles:
 
 ```
 Do You Think it's Hot (USA)
@@ -118,51 +138,20 @@ It's Pretty Cold (Japan)
 I Can't Find My Hotel (Europe)
 ```
 
+And you put the following text in an **Exclude** box:
+
+```
+/^I
+```
+
 All titles beginning with `I` would be removed from the output dat.
 
-You need to be careful when using a regex include. If a regex include matches a
-partial string exclude, it will override that exclude. For example, with the
-following text in the **Exclude** input box:
+If you put the following text in an **Include** box:
 
 ```
-It's
+/\(USA\)
 ```
 
-And the following text in the **Include** input box:
-
-```
-/^I.*
-```
-
-All titles that begin with `I` would still be included, including those that
-start with `It's`, as the regex include matches the partial string exclude.
-
-A regex include will never override a full match exclude.
-
-## Global versus system filters
-
-There are two different types of custom filters: global and system. All of the
-excludes and includes you add to the global filter apply to every dat you
-process in Retool.
-
-A system filter only applies to a specific dat. You will need to load a dat in
-Retool GUI before you can edit its system filters.
-
-### Global vs system rules
-
-The following applies when using both global and system filter files:
-
-- System includes can override:
-    - System excludes
-    - Global excludes
-
-- System excludes can override:
-    - Global includes
-
-- Global includes can override:
-    - Global includes
-
-There are additional behaviors depending on whether you've used
-[full](#full-matches), [partial](#partial-matches), or
-[regular expression](#regular-expressions) include/excludes, and
-these are detailed in the appropriate sections of this document.
+All USA titles would now be kept, so long as they don't start with `I`. In our
+example, the `(Alt)` title would usually be removed by Retool as a clone of the
+original, but the include filter has made sure it's kept.
