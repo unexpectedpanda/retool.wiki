@@ -89,11 +89,11 @@ might look odd at first glance, so here's the reasoning:
 2. World usually indicates a title that serviced USA, Japan, and Europe, and
    should be 60Hz for older consoles.
 3. Canadian titles are in English and 60Hz. At the time of writing there was
-   only one Canadian title that was French only.
+   only one Canadian title that is French only.
 4. UK titles are in English and 50Hz.
 5. Australian titles are in English and 50Hz.
-6. Thailand and Singapore are near the top because all of their titles in the
-   Redump database include English.
+6. Singapore is near the top because all of its titles in the Redump database
+   include English.
 7. Europe is as far down as it is because there are plenty of non-English
    European games, and it runs at 50Hz.
 
