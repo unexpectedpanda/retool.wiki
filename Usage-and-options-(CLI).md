@@ -56,74 +56,74 @@ defining optional prefixes and suffixes to add to each line if you've used the
 
 ## Options
 
-* `-o <output folder>` Set an output folder
-* `--log` Also output lists of what titles have been kept, removed, and
-  identified as clones by Retool, organized by type
-* `--list` Also output a list of just the 1G1R title names. You can optionally
-  add a prefix and suffix to each line (see `user-config.yaml`)
-* `--errors` Verbose mode: report clone list errors
+* `--output <output folder>` Set an output folder to save the created dat in.
+* `--log` Outputs a pair of text files that lists the titles Retool has kept,
+  removed, and identified as a clone in the input dat file. These are organized
+  by type.
+* `--list` Outputs a text files with each 1G1R title name on its own line. You
+  can optionally define a prefix and suffix to add to each line in
+  `user-config.yaml`. If the prefix starts with http://, https://, or ftp://,
+  each line will be URL encoded.
+
+* `--errors` If a clone or parent isn't found in the current clone list and
+  this option is used, Retool reports the problem during processing. Useful for
+  tracking down issues when Redump or No-Intro updates their dat files.
 * `--nofilters` Don't load custom global and system filters from the user-defined
-  folder
-* `-x` Output dat in legacy parent/clone format
-* `-g` Enable most filters (-bcdefjkrs)
-* `-l` Filter by languages using a list (see `user-config.yaml`)
+  folder. [Learn more about custom filters](Custom-filters-(CLI)).
+
+* `-l` Filter by languages using a list (see `user-config.yaml`).
+* `-z` Titles ripped from modern platform rereleases, such as those found in
+       Virtual Console, replace standard editions (ripped titles might not work
+       in emulators). [Learn more about ripped titles](#ripped-titles).
 * `-s` Supersets (special editions, game of the year editions, and collections)
-       replace standard editions
-* `-a` Exclude applications
-* `-b` Exclude bad dumps
-* `-c` Exclude compilations with no unique titles
-* `-d` Exclude demos and samples
-* `-e` Exclude educational titles
-* `-f` Exclude coverdiscs (discs attached to the front of magazines)
-* `-i` Exclude audio titles (these might be used as soundtracks for games)
-* `-j` Exclude video titles
-* `-k` Exclude BIOS titles (No-Intro only)
-* `-m` Exclude multimedia titles (these might include games)
-* `-n` Exclude pirate titles
-* `-p` Exclude preproduction titles (alphas, betas, prototypes)
-* `-r` Exclude promotional titles
-* `-u` Exclude unlicensed titles
+       replace standard editions. [Learn more about supersets](#supersets).
+* `-x` Output dat/s in legacy parent/clone format. [Learn more about legacy format](#legacy-format).
 
-### More option information
+* `--exclude <filters>`
 
-The full explanation for each option is explored in the following content.
-#### Also output lists of what titles have been kept, removed, and identified as clones by Retool (--log)
+  Use with the following single letter filters to exclude these types of titles:
 
-Outputs a pair of text files that lists the titles Retool has kept, removed, and
-identified as a clone in the input dat file. These are organized by type.
+  `a`       Applications
+  `A`       Audio (these might include game soundtracks)
+  `b`       Bad dumps
+  `B`       BIOS and other chips
+  `c`       Compilations with no unique titles
+  `C`       Coverdiscs (discs attached to the front of magazines)
+  `d`       Demos and samples
+  `e`       Educational titles
+  `m`       Manuals
+  `M`       Multimedia titles (these might include games)
+  `p`       Pirate titles
+  `P`       Preproduction titles (alphas, betas, prototypes)
+  `r`       Promotional titles
+  `u`       Unlicensed titles
+  `v`       Video
+  \
+  [Learn more about exclusions](#exclusions)
 
-#### Also output a list of just the 1G1R title names (--list)
 
-Outputs a text files with each 1G1R title name on its own line. You can
-optionally define a prefix and suffix to add to each line in `user-config.yaml`.
-If the prefix starts with http://, https://, or ftp://, each line will be URL
-encoded.
+### Options deep dive
 
-#### Verbose mode: report clone list errors (--errors)
+Some of Retool's options have deeper nuances that are useful to know about.
+These include:
 
-If a clone or parent isn't found in the current clone list, Retool reports this
-during processing. Useful for tracking down issues when Redump or No-Intro
-updates their dat files.
+* [Ripped titles](#ripped-titles)
+* [Supersets](#supersets)
+* [Legacy format](#legacy-format)
+* [Exclusions](#exclusions)
 
-#### Don't load custom global and system filters (--nofilters)
+#### Ripped titles
 
-[Learn more about custom filters](Custom-filters-(CLI)).
+No-Intro pairs titles from platforms like Steam or Virtual Console with the
+original platform they were intended for. So for example, Switch Virtual Console
+titles that came from the SNES have their ROMs ripped, and added to the SNES
+dat.
 
-#### Output dat/s in legacy parent/clone format (-x)
+By default, Retool demotes these titles as they tend not to play well on
+emulators. Setting this option promotes these titles instead, making them the
+1G1R version.
 
-When you set the `-x` option, Retool exports a dat with parent/clone
-relationships intact. You shouldn't use this dat with dat managers. It's
-purely for use with Clonerel, and for analyzing how title relationships change
-as Redump and No-Intro update their databases via diffing in an IDE. Basically,
-unless you're updating clone lists, leave this option alone, and just use
-Retool's standard output.
-
-#### Filter by languages (-l)
-
-Filter the input dat by user-defined languages. Refer to
-[The user-config.yaml file](#the-user-configyaml-file).
-
-#### Supersets replace standard editions (-s)
+#### Supersets
 
 Supersets include game of the year editions, special editions, expansions and
 refinements of the original title (for example, _Ninja Gaiden Black_ compared
@@ -158,34 +158,58 @@ that were actually the demo version of the game &mdash; making them truly
   _Street Fighter II_, as in addition to the new playable characters, the
   gameplay has changed due to rebalancing.
 
-#### Exclude applications (-a)
+#### Legacy format
 
-When you set the `-a` option, any title with the category of _Applications_ in
-the input dat, or that contains the following text is excluded from the output dat:
+When you set the `-x` option, Retool exports a dat with parent/clone
+relationships intact. You shouldn't use this dat with dat managers. It's
+purely for use with Clonerel, and for analyzing how title relationships change
+as Redump and No-Intro update their databases via diffing in an IDE. Basically,
+unless you're updating clone lists, leave this option alone, and just use
+Retool's standard output.
+
+#### Exclusions
+
+You exclude specific types of titles with the `--exclude` option, followed by
+the exclusion filter. For example, to exclude applications, audio titles, and
+demos, you would type:
+
+```
+retool.py <input dat> --exclude aAd
+```
+
+Here's what each exclusion filter specifically does.
+
+##### Applications
+
+Any title with the category of _Applications_ in the input dat, or that contains
+the following text is excluded from the output dat:
 
 * _(Program)_
 * _(Test Program)_
+* _Check Program_
+* _Sample Program_
 
-#### Exclude audio titles (-i)
+##### Audio titles
 
-When you set the `-i` option, any title with a category of _Audio_ in the input
-dat will be excluded from the output dat. Some of these titles might be used as
-soundtracks for games.
+Any title with a category of _Audio_ in the input dat will be excluded from the
+output dat. Some of these titles might be used as soundtracks for games.
 
-#### Exclude bad dumps (-b)
+##### Bad dumps
 
-When you set the `-b` option, any title containing the text _[b]_ in the
-input dat is excluded from the output dat.
+Any title containing the text _[b]_ in the input dat is excluded from the output
+dat.
 
-#### Exclude BIOS titles (-k)
+##### BIOS and other chips
 
-When you set the `-k` option, any title containing the text _[BIOS]_, or the
-category _Console_ in the input dat is excluded from the output dat.
+Any title with the category of _Console_ in the input dat, or that contains the
+following text is excluded from the output dat:
 
-#### Exclude compilations (-c)
+* _[BIOS]_
+* _(Enhancement Chip)_
 
-When you set the `-c` option, compilations found in the input dat are excluded
-from the output dat.
+##### Compilations
+
+Compilations found in the input dat are excluded from the output dat.
 
 There are a lot of grey areas in defining what a compilation is. For the most
 part, Retool adheres to the following guidelines:
@@ -213,16 +237,15 @@ The following are not considered compilations:
 * Demos &mdash; Demo compilations aren't excluded with `-c`, but will be
   excluded if you set `-d`.
 
-#### Exclude coverdiscs (-f)
+##### Coverdiscs
 
-When you set the `-f` option, any title with a category of _Coverdisc_ in the
-input dat is excluded from the output dat.
+Any title with a category of _Coverdisc_ in the input dat is excluded from the
+output dat.
 
-#### Exclude demos and samples (-d)
+##### Demos and samples
 
-When you set the `-d` option, any title with the category of _Demos_ in the
-input dat is excluded from the output dat. Titles that contain the
-following text are also excluded:
+Any title with the category of _Demos_ in the input dat is excluded from the
+output dat. Titles that contain the following text are also excluded:
 
 * _(@barai)_
 * _(Demo [0-9])_
@@ -235,21 +258,23 @@ _Demos_ category, or adds them to another category that takes priority like
 _Bonus Discs_. No-Intro also doesn't use categories in their dats, so
 it has to be implied from the title.
 
-#### Exclude multimedia titles (-m)
+##### Manuals
 
-When you set the `-m` option, any title with a category of _Multimedia_ in the
-input dat is excluded from the output dat. These titles might include games.
+Any title containing the text _(Manual)_ is excluded from the output dat.
 
-#### Exclude pirate titles (-n)
+##### Multimedia titles
 
-When you set the `-n` option, any title containing the text _(Pirate)_ is
-excluded from the output dat.
+Any title with a category of _Multimedia_ in the input dat is excluded from the
+output dat. These titles might include games.
 
-#### Exclude preproduction titles (-p)
+##### Pirate titles
 
-When you set the `-p` option, any title with the category of _Preproduction_ in
-the input dat, or that contains the following text is excluded from the output
-dat:
+Any title containing the text _(Pirate)_ is excluded from the output dat.
+
+##### Preproduction titles
+
+Any title with the category of _Preproduction_ in the input dat, or that
+contains the following text is excluded from the output dat:
 
 * _(Alpha [0-99])_
 * _(Beta [0-99])_
@@ -257,21 +282,20 @@ dat:
 * _(Proto [0-99])_
 * _(Review Code)_
 
-#### Exclude promotional titles (-r)
+##### Promotional titles
 
-When you set the `-r` option, titles that contain the following text in the
-input dat are excluded from the output dat:
+Titles that contain the following text in the input dat are excluded from the
+output dat:
 
 * _(Promo)_
 * _EPK_
 * _Press Kit_
 
-#### Exclude unlicensed titles (-u)
+##### Unlicensed titles
 
-When you set the `-u` option, any title containing the text _(Unl)_ is excluded
-from the output dat.
+Any title containing the text _(Unl)_ is excluded from the output dat.
 
-#### Exclude video titles (-j)
+##### Video titles
 
-When you set the `-j` option, any title with a category of _Video_ in the input
-dat will be excluded from the output dat.
+Any title with a category of _Video_ in the input dat will be excluded from the
+output dat.
