@@ -1,4 +1,12 @@
-#### What qualifies as a clone?
+* [What qualifies as a clone?](#what-qualifies-as-a-clone)
+* [Does this create perfect 1G1R dats?](#does-this-create-perfect-1g1r-dats)
+* [How do you preference remasters/remakes?](#how-do-you-preference-remastersremakes)
+* [Why are there still demos included in my 1G1R dat when there's a full version available?](#why-are-there-still-demos-included-in-my-1g1r-dat-when-theres-a-full-version-available)
+* [What do the warnings about clones, overrides, or compilations not being found mean?](#what-do-the-warnings-about-clones-overrides-or-compilations-not-being-found-mean)
+* [Why doesn't CLRMAMEPro remove some files that it should?](#why-doesnt-clrmamepro-remove-some-files-that-it-should)
+* [When I scan an existing set with CLRMAMEPro and a Retool dat, why do I see a lot of "wrong name" messages that match unrelated titles?](#when-i-scan-an-existing-set-with-clrmamepro-and-a-retool-dat-why-do-i-see-a-lot-of-wrong-name-messages-that-match-unrelated-titles)
+
+### What qualifies as a clone?
 
 * Titles that are identical aside from the title screen or languages available.
 * Titles with very minimal differences, such as the several reskinned games
@@ -6,16 +14,14 @@
   the country.
 * Revisions, rereleases, and preproduction versions of titles.
 
-
-#### What doesn't qualify as a clone?
 A game might not qualify as a clone, for example, if it has unique levels or
 gameplay attributes that aren't a superset of another title.
 
-BIOSes are also not considered clones, as different revisions and regions might
-be required for different purposes.
+Related BIOSes are also not considered clones, as different revisions and
+regions might be required for different purposes.
 
 
-#### Does this create perfect 1G1R dats?
+### Does this create perfect 1G1R dats?
 
 Unlikely. There are bound to be false positives as a result of bad assumptions,
 and titles I've missed. But it will get you a lot closer than the default
@@ -23,13 +29,13 @@ sets, or by using a dat manager's 1G1R mode. If you find a problem,
 [report it](https://github.com/unexpectedpanda/retool/issues).
 
 
-#### How do you preference remasters/remakes?
+### How do you preference remasters/remakes?
 
 While there are many greys here, remasters and remakes are generally
 considered their own games.
 
 
-#### Why are there still demos included in my 1G1R dat when there's a full version available?
+### Why are there still demos included in my 1G1R dat when there's a full version available?
 
 Demos are weird to deal with. Some provide a unique experience compared to the
 full game. They also lives entirely outside of the production process. For
@@ -48,7 +54,7 @@ As a result, when it comes to demos and Retool, you can choose to include them,
 or exclude them entirely.
 
 
-#### What do the warnings about clones, overrides, or compilations not being found mean?
+### What do the warnings about clones, overrides, or compilations not being found mean?
 
 Ah, you've turned on verbose mode with `--errors`. These warnings tell you that
 titles listed in the relevant clone list can't be found in the input dat
@@ -71,12 +77,12 @@ generated from the most recent dats. You should be able to fix most issues
 by updating the clone lists.
 
 
-#### Why doesn't CLRMAMEPro remove some files that it should?
+### Why doesn't CLRMAMEPro remove some files that it should?
 
 I've seen a few reports of an issue where there are sets not present in a
-Retool dat, but for some reason CLRMAMEPro keeps them around after scanning. If
-you do a fresh install of CLRMAMEPro in a new folder, then load the dat, it'll
-behave as it's meant to.
+Retool dat, but for some reason CLRMAMEPro keeps the files around after
+scanning. If you do a fresh install of CLRMAMEPro in a new folder, then load the
+dat, it'll behave as it's meant to.
 
 It's highly unlikely that this is caused by Retool dats &mdash; at this point in
 time it looks more like an issue on the CLRMAMEPro side. Still, if you do come
@@ -85,7 +91,7 @@ and upload the problematic CLRMAMEPro folder (minus the backup folder) somewhere
 so I can take a closer look. This will hopefully give me a lead on what steps to
 take next.
 
-#### When I scan an existing set with CLRMAMEPro and a Retool dat, why do I see a lot of "wrong name" messages that match unrelated titles?
+### When I scan an existing set with CLRMAMEPro and a Retool dat, why do I see a lot of "wrong name" messages that match unrelated titles?
 
 **TLDR:** This isn't Retool making a mistake, or anything going wrong; it's
 CLRMAMEPro not giving enough detail about what's happening. If you let
