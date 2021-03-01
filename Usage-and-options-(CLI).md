@@ -83,23 +83,23 @@ defining optional prefixes and suffixes to add to each line if you've used the
 
   Use with the following single letter filters to exclude these types of titles:
 
-  `a`       Applications
-  `A`       Audio (these might include game soundtracks)
-  `b`       Bad dumps
-  `B`       BIOS and other chips
-  `c`       Compilations with no unique titles
-  `C`       Coverdiscs (discs attached to the front of magazines)
-  `d`       Demos and samples
-  `e`       Educational titles
-  `m`       Manuals
-  `M`       Multimedia titles (these might include games)
-  `p`       Pirate titles
-  `P`       Preproduction titles (alphas, betas, prototypes)
-  `r`       Promotional titles
-  `u`       Unlicensed titles
-  `v`       Video
-  \
-  [Learn more about exclusions](#exclusions)
+  * `a`       Applications
+  * `A`       Audio (these might include game soundtracks)
+  * `b`       Bad dumps
+  * `B`       BIOS and other chips
+  * `c`       Compilations with no unique titles
+  * `C`       Coverdiscs (discs attached to the front of magazines)
+  * `d`       Demos and samples
+  * `e`       Educational titles
+  * `m`       Manuals
+  * `M`       Multimedia titles (these might include games)
+  * `p`       Pirate titles
+  * `P`       Preproduction titles (alphas, betas, prototypes)
+  * `r`       Promotional titles
+  * `u`       Unlicensed titles
+  * `v`       Video
+    \
+    [Learn more about exclusions](#exclusions)
 
 
 ### Options deep dive
