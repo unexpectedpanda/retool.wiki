@@ -98,8 +98,8 @@ defining optional prefixes and suffixes to add to each line if you've used the
   * `r`       Promotional titles
   * `u`       Unlicensed titles
   * `v`       Video
-    \
-    [Learn more about exclusions](#exclusions)
+\
+[Learn more about exclusions](#exclusions)
 
 
 ### Options deep dive
