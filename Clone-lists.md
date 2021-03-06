@@ -75,10 +75,10 @@ to stop it being grouped automatically with _King's Field (USA)_.
 
 The format is as follows:
 
-`"full or tag free title to override": ["new short name": boolean]`
+`"full or tag free title to override": ["new short name", boolean]`
 
-When the boolean is set to `False`, the key is matched against the title's tag
-free name. When set to `True`, it's matched against the full name.
+When the boolean is set to `false`, the key is matched against the title's tag
+free name. When set to `true`, it's matched against the full name.
 
 You can also force Retool to match a title with another title in the dat file
 by setting the new short name to the same as other title's short name:
