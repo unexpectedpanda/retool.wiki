@@ -24,15 +24,14 @@ regions might be required for different purposes.
 ### Does this create perfect 1G1R dats?
 
 Unlikely. There are bound to be false positives as a result of bad assumptions,
-and titles I've missed. But it will get you a lot closer than the default
-sets, or by using a dat manager's 1G1R mode. If you find a problem,
-[report it](https://github.com/unexpectedpanda/retool/issues).
+and titles I've missed. But it will get you a lot closer than the default sets,
+or by using a dat manager's 1G1R mode. If you find a problem, [report it](https://github.com/unexpectedpanda/retool/issues).
 
 
 ### How do you preference remasters/remakes?
 
-While there are many greys here, remasters and remakes are generally
-considered their own games.
+While there are many greys here, remasters and remakes are generally considered
+their own games.
 
 
 ### Why are there still demos included in my 1G1R dat when there's a full version available?
@@ -57,24 +56,25 @@ or exclude them entirely.
 ### What do the warnings about clones, overrides, or compilations not being found mean?
 
 Ah, you've turned on verbose mode with `--errors`. These warnings tell you that
-titles listed in the relevant clone list can't be found in the input dat
-file.
+titles listed in the relevant clone list can't be found in the input dat file.
 
 There are three reasons these warnings could appear. The first is that you've
-used one of the options that excludes certain title types. As a result
-that title is no longer found in the dat when Retool checks it against the
-clone list, and so it complains. The second is similar: if you've only
-included a limited number of regions, there's a chance there'll be some
-complaining as Retool won't find the associated titles.
+used one of the options that excludes certain title types. As a result that
+title is no longer found in the dat when Retool checks it against the clone
+list, and so it gives a warning.
 
-The third reasion is if the version of the dat you're using doesn't
-match the one that the clone lists were compiled from. A 1G1R dat file will
-still be generated, it just means Redump renamed or removed something, and so a
-parent/clone relationship was lost.
+The second is similar to the first: if you've only included a limited number of
+regions or languages, there's a chance you'll see warnings as Retool won't find
+the titles associated with the missing regions or languages.
+
+The third reasion is if the version of the dat you're using doesn't match the
+one that the clone lists were compiled from. A 1G1R dat file will still be
+generated, it just means Redump or No-Intro renamed or removed something, and so
+a parent/clone relationship was lost.
 
 The older the clone lists get, the less accurate the 1G1R dat becomes when
-generated from the most recent dats. You should be able to fix most issues
-by updating the clone lists.
+generated from the most recent dats. You should be able to fix most issues by
+updating the clone lists, or using custom filters.
 
 
 ### Why doesn't CLRMAMEPro remove some files that it should?

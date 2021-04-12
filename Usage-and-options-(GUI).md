@@ -136,6 +136,11 @@ they will be included if you select any of their respective languages:
 
 Specific types of titles you can exclude from your output dat.
 
+#### Add-ons
+
+Any title with the category of _Add-Ons_ in the input dat. This usually covers
+expansion packs and additional materials for titles.
+
 #### Applications
 
 Any title with the category of _Applications_ in the input dat, or that contains
@@ -143,11 +148,13 @@ the following text is excluded from the output dat:
 
 * _(Program)_
 * _(Test Program)_
+* _Check Program_
+* _Sample Program_
 
 #### Audio
 
-Any title with a category of _Audio_ in the input dat will be excluded from the
-output dat. Some of these titles might be used as soundtracks for games.
+Any title with the category of _Audio_ in the input dat will be excluded from
+the output dat. Some of these titles might be used as soundtracks for games.
 
 #### Bad dumps
 
@@ -156,42 +163,22 @@ dat.
 
 #### BIOS
 
-Any title containing the text _[BIOS]_, or the category _Console_ in the input
-dat is excluded from the output dat.
+Any title with the category of _Console_ in the input dat, or that contains the
+following text is excluded from the output dat:
 
-#### Compilations
+* _[BIOS]_
+* _(Enhancement Chip)_
 
-Any compilations found in the input dat are excluded from the output dat.
+#### Bonus discs
 
-There are a lot of grey areas in defining what a compilation is. For the most
-part, Retool adheres to the following guidelines:
-
-* Compilations are discs that include multiple titles that aren't part of the
-  same game series. For example, _Project-X & Ultimate Body Blows_ is a
-  compilation, but _Ico & Shadow of the Colossus Collection, The_, is not.
-* If a compilation features a unique game that isn't already in the dat for the
-  same country, the compilation is kept.
-* If a disc features full games, demos, and utilities, and all the full
-  games are already accounted for in the same country, it's considered a
-  compilation. If it only features one full game, it's considered a clone.
-  Content that isn't a full game is ignored.
-
-The following are not considered compilations:
-
-* Collections &mdash; As a general rule, collections tend to include the latest
-  versions of a series of games. For example,
-  _Assassin's Creed - Ezio Trilogy_ includes _Assassin's Creed II_,
-  _Assassin's Creed - Brotherhood_, _Assassin's Creed - Revelations_, and some
-  DLC. If a collection only contains the original release of its games, not the
-  expanded editions (for example, _Assassin's Creed - Heritage Collection_
-  doesn't include the _Assassin's Creed II - Game of the Year_ DLC), then it is
-  demoted to a compilation, and the original, newer titles are kept instead.
-* Demos &mdash; Demo compilations aren't excluded with `-c`, but will be
-  excluded if you set `-d`.
+Any title with the category of _Bonus Discs_ in the input dat. This usually
+covers expansion packs and additional materials for titles. These could be
+anything other than the main title content, like patches, manuals, collector
+discs, or otherwise.
 
 #### Coverdiscs
 
-Any title with a category of _Coverdisc_ in the input dat is excluded from the
+Any title with the category of _Coverdisc_ in the input dat is excluded from the
 output dat.
 
 #### Demos and samples
@@ -212,8 +199,12 @@ it has to be implied from the title.
 
 #### Educational
 
-Any title with a category of _Educational_ in the input dat is excluded from the
-output dat.
+Any title with the category of _Educational_ in the input dat is excluded from
+the output dat.
+
+#### Manuals
+
+Any title containing the text _(Manual)_ is excluded from the output dat.
 
 #### Multimedia
 
@@ -250,47 +241,12 @@ Any title containing the text _(Unl)_ is excluded from the output dat.
 
 #### Video
 
-Any title with a category of _Video_ in the input dat will be excluded from the
-output dat.
+Any title containing the text _Game Boy Advance Video_ or with the category of
+_Video_ in the input dat will be excluded from the output dat.
 
 ### Modes
 
 ![The modes tab in Retool](images/modes.png)
-
-#### Supersets replace standard editions
-
-Supersets include game of the year editions, special editions, expansions and
-refinements of the original title (for example, _Ninja Gaiden Black_ compared
-to _Ninja Gaiden_), 32X versions of Sega CD games, and collections.
-
-By default, Retool considers supersets to be different games to their
-original counterparts. Setting this option overrides that and makes the superset
-title the parent of the original title. For example,
-_Elder Scrolls III, The - Morrowind - Game of the Year Edition_ would become
-the parent of _Elder Scrolls III, The - Morrowind_.
-
-##### Traps
-Not everything marked as an "edition" is a superset.
-
-At a certain point in history, "game of the year" or "gold" editions were just
-patched up versions of the original title with no extras. Additionally, there
-are plenty of "special" or "collector" editions of games where the game itself
-is identical to the regular release. In these cases, the "editions" have been
-set as the default parent, without the need for the `-s` option.
-
-Also at a certain point in time, there were "limited" or "special" editions
-that were actually the demo version of the game &mdash; making them truly
-"limited" and "special".
-
-##### Superset exclusions
-
-* Fighting games that have received rebalancing are excluded from supersets.
-  There's such strong preferences for different versions, it's worth keeping
-  them all. This means that _Virtua Fighter Remix_ on Saturn is a superset, as
-  it's just a bug fixed, visually enhanced version of _Virtua Fighter_.
-  _Street Fighter II: Champion Edition_ on the other hand is not a superset of
-  _Street Fighter II_, as in addition to the new playable characters, the
-  gameplay has changed due to rebalancing.
 
 #### Titles ripped from modern platform rereleases replace standard editions
 

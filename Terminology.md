@@ -53,6 +53,11 @@ and tag free name of a title &mdash; the full name as defined by Redump still
 survives in the output dat file.
 
 
+## Full names
+
+The full name of the title as found in the dat. For example,
+_Ace Combat 3 - Electrosphere (Japan, Asia) (Disc 1) (Rev 1)_.
+
 ## Short names
 
 Retool uses the _short name_ of titles to automatically group like titles
@@ -73,16 +78,16 @@ Dragon Lore II - Il Cuore del Dragone (Italy) (Disco 3) (Rerelease)     | Dragon
 Short names also make it easy in clone lists to match titles without
 having to specifically name every region and language variant of a title.
 
-To see exactly which tags are stripped, check the `ignore_tags`,
-`promote_editions`, and `demote_editions` arrays in `internal-config.json`.
+To see which tags are stripped, check the `ignore_tags`, `promote_editions`,
+`demote_editions`, and `moder_editions` arrays in `internal-config.json`.
 
 
 ## Tag free names
 
 The tag free name is the full name of a title, with disc names normalized,
 and tags stripped from it as defined in the  `ignore_tags`, `promote_editions`,
-and `demote_editions` arrays in `internal-config.json`. Unlike short names,
-tag free names still include regions and languages.
+`demote_editions`, and `moder_editions` arrays in `internal-config.json`. Unlike
+short names, tag free names still include regions and languages.
 
 
 ## Implied languages
