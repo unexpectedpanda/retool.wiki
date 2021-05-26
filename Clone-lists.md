@@ -34,6 +34,7 @@ Retool behaves for the related input dat. Not every JSON file has or needs every
 key. The keys are as follows:
 
 * [description](#description)
+* [categories](#categories)
 * [overrides](#overrides)
 * [removes](#compilations)
 * [renames](#renames)
@@ -45,6 +46,46 @@ includes the system name, the last time the file was updated, and the
 `minimum version` parameter. The latter is the only parameter used by Retool.
 It's used to determine if a higher version of Retool is needed for the clone
 list to work as intended.
+
+### Categories
+
+The `categories` key specifies titles that should have their categories
+reassigned. Since No-Intro doesn't add categories to their dat, and Redump only
+lists one category, sometimes more manual work needs to be done to allow more
+accurate filtering.
+
+Category reassignment looks something like the following example:
+
+```json
+"categories": {
+		"Make My Video - INXS (USA) (Beta)": {
+			"match": "full",
+			"categories": ["Multimedia", "Preproduction"]
+		},
+		"Make My Video - Marky Mark and the Funky Bunch (USA) (Beta)": {
+			"match": "full",
+			"categories": ["Multimedia", "Preproduction"]
+		}
+	}
+```
+
+The format is as follows:
+
+```json
+"categories": {
+    "<TITLE TO REASSIGN>": {
+        "match": "<EITHER full, tag free, or short>",
+        "categories": ["<CATEGORY 1>", "<CATEGORY 2>"]
+    }
+}
+```
+
+The `match` parameter determines whether the key will be matched against the
+`full`, `tag free`, or `short` name of the title. If `match` isn't
+specified, the title is matched against its tag free name.
+
+The `categories` parameter is a list that features the new category assignment
+for the title.
 
 ### Overrides
 
@@ -59,6 +100,8 @@ _King's Field_ in the USA is known as _King's Field II_ in Japan.
 To get around this, we can assign _King's Field (Japan)_ a unique short name,
 to stop it being grouped automatically with _King's Field (USA)_.
 
+An override looks something like the following example:
+
 ```json
 "overrides": {
     "King's Field (Japan)": {
@@ -67,12 +110,14 @@ to stop it being grouped automatically with _King's Field (USA)_.
 }
 ```
 
-The format for an override is as follows:
+The format is as follows:
 
 ```json
-"<TITLE TO OVERRIDE>": {
-    "new group": "<GROUP TO ASSIGN TO>",
-    "match": "<EITHER full OR tag free>"
+"overrides": {
+    "<TITLE TO OVERRIDE>": {
+        "new group": "<GROUP TO ASSIGN TO>",
+        "match": "<EITHER full OR tag free>"
+    }
 }
 ```
 
@@ -114,25 +159,27 @@ manage difficult 1G1R situations with cross-region compilations.
 
 
 ```json
-"Dragon Blaze (Europe)": {
-    "new group": "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze",
-    "condition": {
-        "region": ["Japan"],
-        "higher than": ["Europe"]
-    }
-},
-"Sol Divide (Europe)": {
-    "new group": "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze",
-    "condition": {
-        "region": ["Japan"],
-        "higher than": ["Europe"]
-    }
-},
-"Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze (Japan)": {
-    "new group": "Dragon Blaze",
-    "condition": {
-        "region": ["Europe"],
-        "higher than": ["Japan"]
+"overrides": {
+    "Dragon Blaze (Europe)": {
+        "new group": "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze",
+        "condition": {
+            "region": ["Japan"],
+            "higher than": ["Europe"]
+        }
+    },
+    "Sol Divide (Europe)": {
+        "new group": "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze",
+        "condition": {
+            "region": ["Japan"],
+            "higher than": ["Europe"]
+        }
+    },
+    "Psikyo Shooting Collection Vol. 3 - Sol Divide & Dragon Blaze (Japan)": {
+        "new group": "Dragon Blaze",
+        "condition": {
+            "region": ["Europe"],
+            "higher than": ["Japan"]
+        }
     }
 }
 ```
@@ -162,8 +209,6 @@ particular system.
 Mostly it's useful for when compilations make 1G1R choices tricky. Whether that
 means removing a compilation in favor of its individual titles, or individual
 titles in favor of the compilation is entirely dependent on the situation.
-
-#### Example
 
 ```json
 "removes": {
