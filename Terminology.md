@@ -79,14 +79,14 @@ Short names also make it easy in clone lists to match titles without
 having to specifically name every region and language variant of a title.
 
 To see which tags are stripped, check the `ignore_tags`, `promote_editions`,
-`demote_editions`, and `moder_editions` arrays in `internal-config.json`.
+`demote_editions`, and `modern_editions` arrays in `internal-config.json`.
 
 
 ## Tag free names
 
 The tag free name is the full name of a title, with disc names normalized,
 and tags stripped from it as defined in the  `ignore_tags`, `promote_editions`,
-`demote_editions`, and `moder_editions` arrays in `internal-config.json`. Unlike
+`demote_editions`, and `modern_editions` arrays in `internal-config.json`. Unlike
 short names, tag free names still include regions and languages.
 
 
